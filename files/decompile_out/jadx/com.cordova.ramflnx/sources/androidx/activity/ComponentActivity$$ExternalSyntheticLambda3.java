@@ -1,0 +1,18 @@
+package androidx.activity;
+
+import android.content.Context;
+import androidx.activity.contextaware.OnContextAvailableListener;
+
+/* compiled from: D8$$SyntheticClass */
+/* loaded from: /storage/emulated/0/Android/data/com.apktools.app.decompile/files/decompile_temp/jadx/classes.dex */
+public final /* synthetic */ class ComponentActivity$$ExternalSyntheticLambda3 implements OnContextAvailableListener {
+    public final /* synthetic */ ComponentActivity f$0;
+
+    public /* synthetic */ ComponentActivity$$ExternalSyntheticLambda3(ComponentActivity componentActivity) {
+        this.f$0 = componentActivity;
+    }
+
+    public final void onContextAvailable(Context context) {
+        this.f$0.lambda$new$2$androidx-activity-ComponentActivity(context);
+    }
+}

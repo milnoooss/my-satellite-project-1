@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>RAMF</title>
+    <meta name="description" content="RAMF Technologies">
+    <meta name="theme-color" content="#0172BE">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: content: file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' 'unsafe-inline' file:; img-src * data: content: blob: file:;">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="normal">
+    <base href="." />
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/report_list.css">
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="cordova.js"></script>
+    <script src="js/diagnostic_standard_config.js"></script>
+    <script src="js/dish_config.js"></script>
+    <script src="js/reciever_checking.js"></script>
+    <script src="js/locales.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/menuTree.js"></script>
+</head>
+
+<body class="">
+    <div id="finder" class="c">
+        <div id="row_header" class="clearfix">
+            <div id="row_header2">
+                <div id="title_header" data-mlr-text="report_generate_1"></div>
+            </div>
+            <div id="burger_header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            </div>
+            <div class="burger-toggle collapse"> </div>
+        </div>
+        <div id="row_content">
+            <div class="wrapper-group clearfix">
+                <div class="wrapper-text clearfix">
+                    <div class="frequency-wrapper-text wrapper-text" data-mlr-text="tuning_antenna_26">Частота</div>
+                    <select id="my_tpselect" name="my_tpselect" class="form-select">
+                        <option value="" style="display: none;"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="wrapper-text clearfix">
+                    <div class="file_type-wrapper-text wrapper-text" data-mlr-text="report_generate_8"></div>
+                    <select id="file_type" name="file_type" class="form-select">
+                        <option value="basic" data-mlr-text="report_generate_9"></option>
+                        <!--          <option value="dish_ethalon" data-mlr-text="report_generate_10"></option> -->
+                        <option value="stb_ethalon" data-mlr-text="report_generate_11"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="wrapper-text clearfix">
+                    <button class="button create-report" data-mlr-text="report_generate_4"></button>
+                    <div class="wrapper-text loader-sc-text part1 clearfix hide-on-load" data-mlr-text="report_generate_5"></div>
+                    <div class="wrapper-text loader-sc-text part2 clearfix hide-on-load" data-mlr-text="report_generate_14"></div>
+                    <div class="wrapper-text loader-sc-text ok-message clearfix hide-on-load" data-mlr-text="report_generate_6"></div>
+                    <div class="loader-bg">
+                        <div class="loader-sc"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="row_msg">
+        <div class="search-ip-empty-wrapper logmsg_red">
+            <div class="search-ip-empty-wrapper-text" data-mlr-text="start_page_15"> </div>
+        </div>
+        <div class="search-error-wrapper logmsg_red">
+            <div class="search-error-wrapper-text" data-mlr-text="start_page_16"> </div>
+        </div>
+        <div class="search-in-search-wrapper logmsg_red">
+            <div class="search-in-search-wrapper-text" data-mlr-text="start_page_17"></div>
+        </div>
+        <div class="search-done-wrapper logmsg_green">
+            <div class="search-done-wrapper-text" data-mlr-text="start_page_18"></div>
+        </div>
+        <div id="status"> </div>
+        <div id="status_2" class="logmsg_red"> </div>
+    </div>
+    <div id="connect_status">
+        <div id="debug1" class="debug1"> </div>
+        <div class="debug1">
+            <p id="ver"></p>
+            <p id="box_name"></p>
+        </div>
+        <table id="results" class="hide-on-load">
+            <tr class="wrapper-text">
+                <td></td>
+                <td>STB: ID/Name</td>
+                <td>IP/Status</td>
+            </tr>
+        </table>
+    </div>
+    <div id='del' class="hide-on-load">
+        <div id="debug-wrapper" class="celarfix">
+            <div id="debug" class="celarfix">
+                <div id="FPS_wrapper" class="list-div red"> <span class="label">FPS, f/s:</span> <span id="fps">0</span> </div>
+                <!--<div id="spectrum_only_6" class="list-div red"> <span class="label">Carrier offset, MHz:</span> <span id="carrier_offset">-.-</span> </div>-->
+                <div id="spectrum_only_7" class="list-div red"> <span class="label">RSSI, dBuV:</span> <span id="RSII_dBuV">0</span> </div>
+                <div id="spectrum_only_2" class="list-div red"> <span class="label">LM, dB:</span> <span id="lm_db">0.0</span> </div>
+                <div id="spectrum_only">
+                    <div id="cnr_value">
+                        <div class="list-div"><span class="label">C/N, dB: </span><span class="value hide-me">0.0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="snr_only_snr" class="clearfix"> <span class="label">C/N, dB: </span><span class="value">0.0</span> </div>
+        <div id="snr_only_scala" class="">
+            <div class="snr"></div>
+            <div class="snr_minus_lm"></div>
+        </div>
+        <div id="rowquality" class="kachestco-show">
+            <div id="quality"></div>
+        </div>
+        <div class="clearfix nit-wrapper">
+            <div id="nit_orbit_position"></div>
+            <div id="nit_orbit_position_1"></div>
+            <div id="nit_orbit_position_2"></div>
+            <div id="nit_orbit_position_3"></div>
+        </div>
+        <div id="button-wrapper" class="hide-on-load">
+            <button class="button share-button" data-mlr-text="report_generate_12"></button>
+        </div>
+        <div id="report_wrapper"> </div>
+        <div class="share hide-on-load" data-mlr-text="report_generate_13"></div>
+    </div>
+    <script src="js/cab_cfg.js"></script>
+    <script src="js/html_js/report_generate.js"></script>
+    <script src="js/html_js/report_list.js"></script>
+    <script src="js/html_js/report_list_download.js"></script>
+</body>
+
+</html>

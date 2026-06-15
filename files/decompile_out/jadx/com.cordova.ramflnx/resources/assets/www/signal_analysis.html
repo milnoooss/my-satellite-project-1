@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>RAMF - Signal Analysis</title>
+    <meta name="description" content="RAMF Technologies">
+    <meta name="theme-color" content="#0172BE">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: content: file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' 'unsafe-inline' file:; img-src * data: content: blob: file:;">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="normal">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="cordova.js"></script>
+    <script src="js/diagnostic_standard_config.js"></script>
+    <script src="js/dish_config.js"></script>
+    <script src="js/lnb_3d_calibration.js"></script>
+    <script src="js/locales.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/menuTree.js"></script>
+</head>
+
+<body class="">
+    <div id="finder" class="s open-infos">
+        <div id="row_header" class="clearfix">
+            <div id="row_header2"><img class="sound_icon" src="images/sound_off.png">
+                <div id="title_header" class="have-tr sound" data-mlr-text="menu_32">Анализ сигнала</div>
+            </div>
+            <div id="burger_header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            </div>
+            <div class="burger-toggle collapse"> </div>
+        </div>
+        <div id="row_content">
+            <!-- New Control Panel -->
+            <div class="wrapper-group clearfix">
+                <div class="control-panel">
+                    <!-- First Row: 3D Function, 22K, LNB Power, Motor -->
+                    <div class="control-row">
+                        <div class="control-group">
+                            <div class="control-label">3D Function</div>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="function3D" class="toggle-input">
+                                <label for="function3D" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="control-group small-width">
+                            <div class="control-label">22K</div>
+                            <select id="tone22k" class="form-select-small">
+                                <option value="auto" selected>Auto</option>
+                                <option value="on">On</option>
+                                <option value="off">Off</option>
+                            </select>
+                        </div>
+                        <div class="control-group small-width">
+                            <div class="control-label">LNB Power</div>
+                            <select id="lnbPower" class="form-select-small">
+                                <option value="13/18v">13/18v</option>
+                                <option value="13v">13v</option>
+                                <option value="18v">18v</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <div class="control-label">Motor</div>
+                            <div class="motor-toggle">
+                                <input type="radio" id="motorDisabled" name="motor" value="disabled" checked>
+                                <label for="motorDisabled">Disabled</label>
+                                <input type="radio" id="motorUSALS" name="motor" value="usals">
+                                <label for="motorUSALS">USALS</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Second Row: DiSEqC 1.0, DiSEqC 1.1, L.O Frequency -->
+                    <div class="control-row">
+                        <div class="control-group">
+                            <div class="control-label">DiSEqC 1.0</div>
+                            <select id="diseqc10" class="form-select-small">
+                                <option value="off" selected>Off</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <div class="control-label">DiSEqC 1.1</div>
+                            <select id="diseqc11" class="form-select-small">
+                                <option value="off" selected>Off</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                            </select>
+                        </div>
+                        <div class="control-group lo-frequency-group">
+                            <div class="control-label">L.O Frequency</div>
+                            <select id="loFrequency" name="loFrequency" class="form-select-small">
+                                <option value="" style="display: none;">Select L.O Frequency</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Information Display Section - 5 Columns Layout -->
+            <div class="wrapper-group clearfix">
+                <div class="info-display-5cols">
+                    <!-- Column 1: Labels with dots -->
+                    <div class="info-col">
+                        <div class="info-item">
+                            <span class="status-dot" id="fpsDot"></span>
+                            <span class="info-label">FPS,f/s:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="status-dot" id="rssiDot"></span>
+                            <span class="info-label">RSSI, dBuV:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="status-dot" id="lnbCurrentDot"></span>
+                            <span class="info-label">LNB, mA:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="status-dot" id="lnbVoltageDot"></span>
+                            <span class="info-label">LNB, V:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="status-dot" id="lmcnDot"></span>
+                            <span class="info-label">LM c/n, dB:</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 2: Values -->
+                    <div class="info-col">
+                        <div class="info-item">
+                            <span class="info-value" id="fpsValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value" id="rssiValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value" id="lnbCurrentValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value" id="lnbVoltageValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value" id="lmcnValue">-</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 3: Labels with dots -->
+                    <div class="info-col">
+                        <div class="info-item">
+                            <span class="power-icon off" id="psuIcon">
+                                <svg class="power-svg" viewBox="0 0 24 24" aria-hidden="true">
+                                    <!-- Plug prongs -->
+                                    <path d="M7 2h2v5H7z"></path>
+                                    <path d="M15 2h2v5h-2z"></path>
+                                    <!-- Plug body and cord -->
+                                    <path d="M6 9h12v3a6 6 0 0 1-5 5.916V22h-2v-4.084A6 6 0 0 1 6 12V9z"></path>
+                                </svg>
+                            </span>
+                            <span class="info-label">psu_volt:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="status-dot" id="carrierOffsetDot"></span>
+                            <span class="info-label">Carrier offset,MHz:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="status-dot" id="d3InbDot"></span>
+                            <span class="info-label">3d lnb ver:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="status-dot" id="d3InbVoltDot"></span>
+                            <span class="info-label">3d lnb volt:</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label" id="satelliteName">16E</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label" id="providerName">Provider Name</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 4: Values -->
+                    <div class="info-col">
+                        <div class="info-item">
+                            <span class="info-value" id="psuVoltageValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value" id="carrierOffsetValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value" id="d3InbValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value" id="d3InbVoltValue">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">-</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Column 5: Large SNR Value -->
+                    <div class="info-col snr-col">
+                        <div class="info-item">
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-value large-value" id="signalQualityValue">0.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="input-row">
+                        <div class="input-group frq">
+                            <div class="input-label">FRQ (MHz)</div>
+                            <input type="number" id="manualFrequency" class="form-input-small" placeholder="12500" value="12500">
+                        </div>
+                        <div class="input-group sr">
+                            <div class="input-label">S.R (ksps)</div>
+                            <input type="number" id="manualSymbolRate" class="form-input-small" placeholder="27500" value="27500">
+                        </div>
+                        <div class="input-group pol">
+                            <div class="input-label">POL</div>
+                            <select id="polarization" class="form-select-small">
+                                <option value="V" selected>V</option>
+                                <option value="H">H</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div id="signalQualityHeader" class="my_select-wrapper-text wrapper-text">Signal Quality <span id="lockStatusLabel" class="lock-status-label">Locked</span></div>
+                        <div class="signal-quality-display">
+                            <div class="signal-bar">
+                                <div class="signal-level" id="signalLevel" style="width: 0%"></div>
+                            </div>
+                            <div class="signal-value" id="signalValue">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">Signal Strength</div>
+                        <div class="signal-quality-display">
+                            <div class="signal-bar">
+                                <div class="signal-level" id="strengthLevel" style="width: 0%"></div>
+                            </div>
+                            <div class="signal-value" id="strengthValue">0%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">Analysis Results</div>
+                        <div class="analysis-results" id="analysisResults">
+                            <div class="result-item">
+                                <span class="result-label">Frequency:</span>
+                                <span class="result-value" id="frequencyValue">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Symbol Rate:</span>
+                                <span class="result-value" id="symbolRateValue">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">FEC:</span>
+                                <span class="result-value" id="fecValue">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Polarization:</span>
+                                <span class="result-value" id="polarizationValue">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">L.O Frequency:</span>
+                                <span class="result-value" id="loFrequencyValue">-</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="result-label">Tone:</span>
+                                <span class="result-value" id="toneValue">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <button class="btn btn-primary" id="startAnalysis" data-mlr-text="tuning_antenna_4">Начать анализ</button>
+                        <button class="btn btn-secondary" id="stopAnalysis" data-mlr-text="tuning_antenna_5">Остановить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize signal analysis functionality
+            let analysisInterval;
+            let isAnalyzing = false;
+            let db = null;
+            let eventSource = null;
+            // Local FPS measurement (events per second from SSE)
+            let fpsCounter = 0;
+            let lastFpsTimestamp = 0;
+            let currentFps = 0;
+            
+            // Backend API configuration
+            const UNS_LOW_LIMIT = 11700; // Threshold for LOF1/LOF2 selection
+            let OVERLOAD_MA = 220; // default, will load from app_settings
+            
+            // Initialize SQLite database
+            function initDatabase() {
+                try {
+                    if (window.sqlitePlugin) {
+                        db = window.sqlitePlugin.openDatabase({
+                            name: 'ramf.db',
+                            location: 'default'
+                        });
+                        console.log('Using SQLite Plugin');
+                    } else if (window.openDatabase) {
+                        // Fallback for browser testing
+                        db = window.openDatabase('ramf', '1.0', 'RAMF Database', 2 * 1024 * 1024);
+                        console.log('Using WebSQL fallback');
+                    } else {
+                        console.error('No database support available');
+                        alert('Database not supported in this environment');
+                        return;
+                    }
+                    
+                    ensureAppSettingsTable(loadAppSettings);
+                    loadLOFrequencies();
+                } catch (error) {
+                    console.error('Database initialization error:', error);
+                    alert('Database initialization failed: ' + error.message);
+                }
+            }
+
+            function ensureAppSettingsTable(callback) {
+                if (!db) return;
+                db.transaction(function(tx){
+                    tx.executeSql('CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value TEXT)');
+                }, function(err){ console.error('ensureAppSettingsTable error', err); }, function(){ if(callback) callback(); });
+            }
+
+            function loadAppSettings() {
+                if (!db) return;
+                db.transaction(function(tx){
+                    tx.executeSql('SELECT value FROM app_settings WHERE key=?', ['overload_ma'], function(tx,res){
+                        if (res.rows.length > 0) {
+                            const v = parseInt(res.rows.item(0).value);
+                            if (!isNaN(v) && v > 0) {
+                                OVERLOAD_MA = v;
+                            }
+                        }
+                        console.log('Loaded OVERLOAD_MA =', OVERLOAD_MA);
+                    });
+                });
+            }
+
+            // Load L.O frequencies from database
+            function loadLOFrequencies() {
+                if (!db) {
+                    console.error('Database not initialized');
+                    return;
+                }
+
+                db.transaction(function(tx) {
+                    tx.executeSql('SELECT * FROM lo_frequencies ORDER BY id', [], function(tx, result) {
+                        populateLOFrequencyDropdown(result);
+                    }, function(tx, error) {
+                        console.error('Error loading L.O frequencies: ' + error.message);
+                        // If table doesn't exist, show empty dropdown
+                        $('#loFrequency').html('<option value="" style="display: none;">No L.O frequencies available</option>');
+                    });
+                });
+            }
+
+            // Populate L.O frequency dropdown
+            function populateLOFrequencyDropdown(result) {
+                const dropdown = $('#loFrequency');
+                dropdown.empty();
+                dropdown.append('<option value="" style="display: none;">Select L.O Frequency</option>');
+
+                if (result.rows.length === 0) {
+                    dropdown.append('<option value="" disabled>No L.O frequencies available</option>');
+                    return;
+                }
+
+                for (let i = 0; i < result.rows.length; i++) {
+                    const row = result.rows.item(i);
+                    const optionText = `${row.lnb_name} (${row.lof1}/${row.lof2})`;
+                    const optionValue = `${row.lof1},${row.lof2}`;
+                    
+                    dropdown.append(`<option value="${optionValue}">${optionText}</option>`);
+                }
+
+                // Restore all settings
+                restoreAllSettings();
+            }
+
+            // Save last selected L.O frequency
+            function saveLastLOFrequencySelection() {
+                const selectedValue = $('#loFrequency').val();
+                if (selectedValue) {
+                    localStorage.setItem('lastLOFrequencySelection', selectedValue);
+                    console.log('Saved L.O frequency selection:', selectedValue);
+                }
+            }
+
+            // Restore last selected L.O frequency
+            function restoreLastLOFrequencySelection() {
+                const lastSelection = localStorage.getItem('lastLOFrequencySelection');
+                if (lastSelection) {
+                    $('#loFrequency').val(lastSelection);
+                    console.log('Restored L.O frequency selection:', lastSelection);
+                    
+                    // Trigger change event to update other fields
+                    $('#loFrequency').trigger('change');
+                }
+            }
+
+            // Save all page settings
+            function saveAllSettings() {
+                const settings = {
+                    // Control Panel Settings
+                    function3D: $('#function3D').is(':checked'),
+                    tone22k: $('#tone22k').val(),
+                    lnbPower: $('#lnbPower').val(),
+                    diseqc10: $('#diseqc10').val(),
+                    diseqc11: $('#diseqc11').val(),
+                    motor: $('input[name="motor"]:checked').val(),
+                    
+                    // L.O Frequency
+                    loFrequency: $('#loFrequency').val(),
+                    
+                    // Manual Input Fields
+                    manualFrequency: $('#manualFrequency').val(),
+                    manualSymbolRate: $('#manualSymbolRate').val(),
+                    polarization: $('#polarization').val()
+                };
+                
+                localStorage.setItem('signalAnalysisSettings', JSON.stringify(settings));
+                console.log('All settings saved:', settings);
+            }
+
+            // Restore all page settings
+            function restoreAllSettings() {
+                const savedSettings = localStorage.getItem('signalAnalysisSettings');
+                if (savedSettings) {
+                    try {
+                        const settings = JSON.parse(savedSettings);
+                        console.log('Restoring settings:', settings);
+                        
+                        // Restore Control Panel Settings
+                        $('#function3D').prop('checked', settings.function3D || false);
+                        $('#tone22k').val(settings.tone22k || 'auto');
+                        $('#lnbPower').val(settings.lnbPower || '13/18v');
+                        $('#diseqc10').val(settings.diseqc10 || 'off');
+                        $('#diseqc11').val(settings.diseqc11 || 'off');
+                        if (settings.motor) {
+                            $(`input[name="motor"][value="${settings.motor}"]`).prop('checked', true);
+                        }
+                        
+                        // Restore L.O Frequency
+                        if (settings.loFrequency) {
+                            $('#loFrequency').val(settings.loFrequency);
+                        }
+                        
+                        // Restore Manual Input Fields
+                        if (settings.manualFrequency) {
+                            $('#manualFrequency').val(settings.manualFrequency);
+                        }
+                        if (settings.manualSymbolRate) {
+                            $('#manualSymbolRate').val(settings.manualSymbolRate);
+                        }
+                        if (settings.polarization) {
+                            $('#polarization').val(settings.polarization);
+                        }
+                        
+                        console.log('All settings restored successfully');
+                    } catch (error) {
+                        console.error('Error restoring settings:', error);
+                    }
+                }
+            }
+
+            // Calculate intermediate frequency based on input frequency and L.O frequency
+            function calculateIntermediateFrequency(inputFreq, lof1, lof2) {
+                const freq = parseInt(inputFreq);
+                let intermediateFreq;
+                let tone;
+                
+                if (freq < UNS_LOW_LIMIT) {
+                    // Use LOF1 for frequencies below 11700
+                    intermediateFreq = freq - parseInt(lof1);
+                    tone = 0; // tone off
+                } else {
+                    // Use LOF2 for frequencies 11700 and above
+                    intermediateFreq = freq - parseInt(lof2);
+                    tone = 1; // tone on
+                }
+                
+                return {
+                    intermediateFreq: intermediateFreq,
+                    tone: tone
+                };
+            }
+
+            // Map polarization to API value
+            function mapPolarization(polarization) {
+                return polarization === 'V' ? 1 : 0; // V=1, H=0
+            }
+
+            // Calculate DiSEqC 1.0 command
+            function calculateDiSEqC10(port, pol, tone) {
+                if (port === 'off' || port === '') {
+                    return ''; // Return empty string if DiSEqC is off
+                }
+                
+                const portNum = parseInt(port);
+                const polValue = pol === 'V' ? 1 : 0; // V=1, H=0
+                const toneValue = tone === 1 ? 1 : 0; // tone from 22K setting
+                
+                // Calculate cmd_4bit using the formula: 0xF0 + (port - 1) * 4 + (1 - pol) * 2 + tone
+                const cmd_4bit = 0xF0 + (portNum - 1) * 4 + (1 - polValue) * 2 + toneValue;
+                
+                // Generate diseqcCmd: "E01038" + cmd_4bit in hex
+                const diseqcCmd = "E01038" + cmd_4bit.toString(16).toUpperCase().padStart(2, '0');
+                
+                // Add "W20," prefix if tone=1
+                const finalDiseqcCmd = toneValue === 1 ? "W20," + diseqcCmd : diseqcCmd;
+                
+                console.log('DiSEqC 1.0 calculation:', {
+                    port: portNum,
+                    pol: polValue,
+                    tone: toneValue,
+                    cmd_4bit: cmd_4bit,
+                    diseqcCmd: diseqcCmd,
+                    finalDiseqcCmd: finalDiseqcCmd
+                });
+                
+                return finalDiseqcCmd;
+            }
+
+            // Calculate DiSEqC 1.1 command
+            function calculateDiSEqC11(port) {
+                if (port === 'off' || port === '') {
+                    return ''; // Return empty string if DiSEqC is off
+                }
+                
+                const portNum = parseInt(port);
+                
+                // Calculate cmd_4bit using the formula: 0xF0 + (diseqc11_port - 1)
+                const cmd_4bit = 0xF0 + (portNum - 1);
+                
+                // Generate diseqcCmd: "E01039" + cmd_4bit in hex
+                const diseqcCmd = "E01039" + cmd_4bit.toString(16).toUpperCase().padStart(2, '0');
+                
+                // Always add "W20," prefix for DiSEqC 1.1
+                const finalDiseqcCmd = "W20," + diseqcCmd;
+                
+                console.log('DiSEqC 1.1 calculation:', {
+                    port: portNum,
+                    cmd_4bit: cmd_4bit,
+                    diseqcCmd: diseqcCmd,
+                    finalDiseqcCmd: finalDiseqcCmd
+                });
+                
+                return finalDiseqcCmd;
+            }
+
+            // Combine DiSEqC 1.0 and 1.1 commands
+            function combineDiSEqCCommands(diseqc10Cmd, diseqc11Cmd) {
+                const commands = [];
+                
+                // Add DiSEqC 1.0 first if it exists
+                if (diseqc10Cmd && diseqc10Cmd !== '') {
+                    commands.push(diseqc10Cmd);
+                }
+                
+                // Add DiSEqC 1.1 if it exists
+                if (diseqc11Cmd && diseqc11Cmd !== '') {
+                    commands.push(diseqc11Cmd);
+                }
+                
+                // Join with comma
+                const combinedCmd = commands.join(',');
+                
+                console.log('Combined DiSEqC commands:', {
+                    diseqc10Cmd: diseqc10Cmd,
+                    diseqc11Cmd: diseqc11Cmd,
+                    combinedCmd: combinedCmd
+                });
+                
+                return combinedCmd;
+            }
+
+            // Get receiver IP from localStorage
+            function getReceiverIP() {
+                return localStorage.getItem('resiser_ip') || '192.168.2.35';
+            }
+
+            // Construct API URL
+            function constructAPIUrl() {
+                const ip = getReceiverIP();
+                return `http://${ip}/public?command=initSmartSNR`;
+            }
+
+            // Send API command to receiver
+            function sendAPICommand(params, onComplete) {
+                const baseUrl = constructAPIUrl();
+                const queryString = Object.keys(params)
+                    .map(key => {
+                        // Don't encode diseqc_hex to preserve commas
+                        if (key === 'diseqc_hex') {
+                            return `${key}=${params[key]}`;
+                        } else {
+                            return `${key}=${encodeURIComponent(params[key])}`;
+                        }
+                    })
+                    .join('&');
+                const fullUrl = `${baseUrl}&${queryString}`;
+                
+                console.log('Sending API command:', fullUrl);
+                
+                $.ajax({
+                    url: fullUrl,
+                    method: 'GET',
+                    timeout: 5000,
+                    complete: function(jqXHR, textStatus) {
+                        if (textStatus === 'success') {
+                            // initSmartSNR doesn't return JSON, just consider it successful if we get a response
+                            console.log('API command successful');
+                            if (onComplete) onComplete(true, null);
+                        } else {
+                            console.error('API request failed:', textStatus);
+                            if (onComplete) onComplete(false, null);
+                        }
+                    }
+                });
+            }
+
+            // Start SSE connection to receive real-time data
+            function startSSEConnection() {
+                const ip = getReceiverIP();
+                const sseUrl = `http://${ip}/public?command=startEvents`;
+                
+                console.log('Starting SSE connection to:', sseUrl);
+                
+                if (eventSource) {
+                    eventSource.close();
+                }
+                
+                eventSource = new EventSource(sseUrl);
+                // Reset FPS counters when starting stream
+                fpsCounter = 0;
+                lastFpsTimestamp = Date.now();
+                currentFps = 0;
+                
+                eventSource.onopen = function(event) {
+                    console.log('SSE connection opened');
+                };
+                
+                eventSource.onmessage = function(event) {
+                    console.log('SSE message received:', event.data);
+                };
+                
+                eventSource.addEventListener('update', function(event) {
+                    // Count events to calculate local FPS once per second
+                    fpsCounter += 1;
+                    const now = Date.now();
+                    if (now - lastFpsTimestamp >= 1000) {
+                        currentFps = fpsCounter;
+                        fpsCounter = 0;
+                        lastFpsTimestamp = now;
+                        $('#fpsValue').text(currentFps);
+                        updateFpsStatusDot('fpsDot', currentFps);
+                    }
+                    try {
+                        const data = JSON.parse(event.data);
+                        console.log('SSE update data:', data);
+                        
+                        // Check for system status responses
+                        if (data.ret_code === 'SYS_NOT_STARTED_ERR') {
+                            console.log('System not started yet, waiting for initSmartSNR to complete...');
+                            // This is normal - just wait for the system to start
+                            return;
+                        }
+                        
+                        if (data.ret_code === 'ONE_CLIENT_ALLOWED_ERR') {
+                            console.error('Only one client allowed. Closing connection.');
+                            stopSSEConnection();
+                            alert('Another client is already connected. Please try again later.');
+                            return;
+                        }
+                        
+                        // Update display with signal data
+                        updateSignalDisplayFromSSE(data);
+                        
+                    } catch (e) {
+                        console.error('Error parsing SSE data:', e);
+                    }
+                });
+                
+                eventSource.onerror = function(event) {
+                    console.error('SSE connection error:', event);
+                };
+            }
+
+            // Stop SSE connection
+            function stopSSEConnection() {
+                if (eventSource) {
+                    console.log('Closing SSE connection');
+                    eventSource.close();
+                    eventSource = null;
+                }
+            }
+
+            // Update signal display from SSE data
+            // Function to update status dots
+            function updateStatusDot(dotId, isGood) {
+                const dot = $('#' + dotId);
+                if (isGood) {
+                    dot.removeClass('red').addClass('green');
+                } else {
+                    dot.removeClass('green').addClass('red');
+                }
+            }
+
+            // Update FPS status dot with 3-level logic: <=2 red, 3-5 orange, >5 green
+            function updateFpsStatusDot(dotId, fps) {
+                const dot = $('#' + dotId);
+                dot.removeClass('red green orange');
+                if (fps <= 2) {
+                    dot.addClass('red');
+                } else if (fps <= 5) {
+                    dot.addClass('orange');
+                } else {
+                    dot.addClass('green');
+                }
+            }
+
+            // Update LM status dot with 4-level logic based on lm_snr (can be decimal):
+            // <= 0 red, (0, 3] yellow, (3, 6) orange, >= 6 green
+            function updateLmStatusDot(dotId, lmSnr) {
+                const dot = $('#' + dotId);
+                dot.removeClass('red green orange yellow');
+                if (lmSnr <= 0) {
+                    dot.addClass('red');
+                } else if (lmSnr <= 3) {
+                    dot.addClass('yellow');
+                } else if (lmSnr < 6) {
+                    dot.addClass('orange');
+                } else {
+                    dot.addClass('green');
+                }
+            }
+
+            function updateSignalDisplayFromSSE(data) {
+                // Update signal quality (SNR)
+                if (data.snr !== undefined) {
+                    const snrValue = parseFloat(data.snr).toFixed(1); // Always show one decimal place
+                    const snrPercentage = Math.min(Math.max((data.snr / 20) * 100, 0), 100); // Scale to percentage (assuming max SNR of 20)
+                    
+                    $('#signalLevel').css('width', snrPercentage + '%');
+                    $('#signalValue').text(snrValue + ' dB');
+                }
+                
+                // Update signal strength (LPG - Level per Gain)
+                if (data.lpg !== undefined) {
+                    const lpgValue = data.lpg;
+                    const lpgPercentage = Math.min(Math.max((lpgValue / 5000) * 100, 0), 100); // Scale to percentage
+                    
+                    $('#strengthLevel').css('width', lpgPercentage + '%');
+                    $('#strengthValue').text(lpgValue);
+                }
+                
+                // Update lock status
+                if (data.lock !== undefined) {
+                    const isLocked = data.lock === 1;
+                    const $lockLabel = $('#lockStatusLabel');
+                    // Use visibility to avoid layout shifts
+                    if (isLocked) {
+                        $lockLabel.css('visibility', 'visible');
+                    } else {
+                        $lockLabel.css('visibility', 'hidden');
+                    }
+                }
+                
+                // Update carrier offset
+                if (data.carrier_offset !== undefined) {
+                    console.log('Carrier offset:', data.carrier_offset);
+                }
+
+                // Update information display values with status dots
+                // Show locally measured FPS (events/sec). Fall back to data.fps only if needed.
+                if (typeof currentFps === 'number') {
+                    $('#fpsValue').text(currentFps);
+                    updateFpsStatusDot('fpsDot', currentFps);
+                } else if (data.fps !== undefined) {
+                    $('#fpsValue').text(data.fps);
+                    updateFpsStatusDot('fpsDot', data.fps);
+                }
+                if (data.lpg !== undefined) {
+                    // Calculate RSSI using the formula: 112 - (lpg/100)
+                    const rssiValue = (112 - (data.lpg / 100)).toFixed(2);
+                    $('#rssiValue').text(rssiValue);
+                    updateStatusDot('rssiDot', data.lpg > 0);
+                } else if (data.rssi !== undefined) {
+                    // Fallback to direct RSSI value if lpg is not available
+                    $('#rssiValue').text(data.rssi);
+                    updateStatusDot('rssiDot', data.rssi > 0);
+                }
+                if (data.lnb_current !== undefined) {
+                    $('#lnbCurrentValue').text(data.lnb_current);
+                    // Green only if lnb_current > 50, else red
+                    updateStatusDot('lnbCurrentDot', data.lnb_current > 50);
+                    // Over Load handling based on configurable threshold
+                    if (data.lnb_current > OVERLOAD_MA) {
+                        if (!window.__overLoadActive) {
+                            startOverLoadSequence(data.lnb_current);
+                        }
+                    } else {
+                        if (window.__overLoadActive) {
+                            cancelOverLoadSequence();
+                        }
+                    }
+                }
+                if (data.lnb_voltage !== undefined) {
+                    // Divide by 1000 as requested
+                    const voltage = (data.lnb_voltage / 1000).toFixed(2);
+                    $('#lnbVoltageValue').text(voltage);
+                    updateStatusDot('lnbVoltageDot', data.lnb_voltage > 0);
+                }
+                if (data.psu_voltage !== undefined) {
+                    // Display psu_voltage divided by 1000 with two decimals
+                    const psuVoltage = (data.psu_voltage / 1000).toFixed(2);
+                    $('#psuVoltageValue').text(psuVoltage);
+                    // Update icon state: <9000 off, >=9000 on, >14000 danger
+                    const icon = $('#psuIcon');
+                    icon.removeClass('off on danger');
+                    if (data.psu_voltage > 14000) {
+                        icon.addClass('danger');
+                        if (!window.__overVoltageActive) {
+                            startOverVoltageSequence(data.psu_voltage);
+                        }
+                    } else if (data.psu_voltage >= 9000) {
+                        icon.addClass('on');
+                        // If previously in over-voltage, cancel and hide
+                        if (window.__overVoltageActive) {
+                            cancelOverVoltageSequence();
+                        }
+                    } else {
+                        icon.addClass('off');
+                        // If previously in over-voltage, cancel and hide
+                        if (window.__overVoltageActive) {
+                            cancelOverVoltageSequence();
+                        }
+                    }
+                }
+                if (data.lm_snr !== undefined) {
+                    // Use lm_snr instead of lm_cn, always show one decimal place
+                    const lmValueNum = parseFloat(data.lm_snr);
+                    const lmValue = lmValueNum.toFixed(1);
+                    $('#lmcnValue').text(lmValue);
+                    updateLmStatusDot('lmcnDot', lmValueNum);
+                }
+                if (data.carrier_offset !== undefined) {
+                    // Divide by 1000 as requested
+                    const offset = (data.carrier_offset / 1000).toFixed(2);
+                    $('#carrierOffsetValue').text(offset);
+                    updateStatusDot('carrierOffsetDot', data.carrier_offset !== 0);
+                }
+                if (data.version !== undefined) {
+                    // Use version for 3d lnb ver
+                    $('#d3InbValue').text(data.version);
+                    updateStatusDot('d3InbDot', data.version > 0);
+                }
+                if (data.lnb3d_voltage !== undefined) {
+                    // Use lnb3d_voltage for 3d lnb volt
+                    $('#d3InbVoltValue').text(data.lnb3d_voltage);
+                    updateStatusDot('d3InbVoltDot', data.lnb3d_voltage > 0);
+                }
+                if (data.satellite_name !== undefined) {
+                    $('#satelliteName').text(data.satellite_name);
+                }
+                if (data.provider_name !== undefined) {
+                    $('#providerName').text(data.provider_name);
+                }
+                if (data.signal_quality !== undefined) {
+                    // Always show one decimal place to prevent table jumping
+                    const qualityValue = parseFloat(data.signal_quality).toFixed(1);
+                    $('#signalQualityValue').text(qualityValue);
+                } else if (data.snr !== undefined) {
+                    // Use SNR as fallback for signal quality, always show one decimal place
+                    const snrValue = parseFloat(data.snr).toFixed(1);
+                    $('#signalQualityValue').text(snrValue);
+                }
+            }
+
+            // Start analysis button
+            $('#startAnalysis').on('click', function() {
+                if (!isAnalyzing) {
+                    startSignalAnalysis();
+                }
+            });
+
+            // Stop analysis button
+            $('#stopAnalysis').on('click', function() {
+                if (isAnalyzing) {
+                    stopSignalAnalysis();
+                }
+            });
+
+            // L.O frequency dropdown change handler
+            $('#loFrequency').on('change', function() {
+                const selectedValue = $(this).val();
+                if (selectedValue) {
+                    const [lof1, lof2] = selectedValue.split(',');
+                    console.log('Selected L.O Frequency - LOF1:', lof1, 'LOF2:', lof2);
+                    
+                    // Save the selection for next time
+                    saveLastLOFrequencySelection();
+                }
+                // Save all settings
+                saveAllSettings();
+            });
+
+            // Control Panel change handlers
+            $('#function3D').on('change', saveAllSettings);
+            $('#tone22k').on('change', saveAllSettings);
+            $('#lnbPower').on('change', saveAllSettings);
+            $('#diseqc10').on('change', saveAllSettings);
+            $('#diseqc11').on('change', saveAllSettings);
+            $('input[name="motor"]').on('change', saveAllSettings);
+
+            // Manual input fields change handlers
+            $('#manualFrequency').on('input', saveAllSettings);
+            $('#manualSymbolRate').on('input', saveAllSettings);
+            $('#polarization').on('change', saveAllSettings);
+
+            function startSignalAnalysis() {
+                // Get input values
+                const inputFreq = $('#manualFrequency').val() || '12500';
+                const symbolRate = $('#manualSymbolRate').val() || '27500';
+                const polarization = $('#polarization').val() || 'H';
+                const selectedLOFreq = $('#loFrequency').val();
+                
+                // Validate required fields
+                if (!selectedLOFreq) {
+                    alert('Please select an L.O Frequency before starting analysis');
+                    return;
+                }
+                
+                // Parse L.O frequency values
+                const [lof1, lof2] = selectedLOFreq.split(',');
+                
+                // Calculate intermediate frequency and tone
+                const freqCalc = calculateIntermediateFrequency(inputFreq, lof1, lof2);
+                const intermediateFreq = freqCalc.intermediateFreq;
+                
+                // Get 22K tone setting
+                const tone22kSetting = $('#tone22k').val();
+                let tone;
+                
+                if (tone22kSetting === 'on') {
+                    // Force tone = 1 (ON)
+                    tone = 1;
+                } else if (tone22kSetting === 'off') {
+                    // Force tone = 0 (OFF)
+                    tone = 0;
+                } else {
+                    // Auto mode - use calculated tone based on 11700 threshold
+                    tone = freqCalc.tone;
+                }
+                
+                // Map polarization
+                const polValue = mapPolarization(polarization);
+                
+                // Calculate DiSEqC 1.0 command
+                const diseqc10Port = $('#diseqc10').val();
+                const diseqc10Cmd = calculateDiSEqC10(diseqc10Port, polarization, tone);
+                
+                // Calculate DiSEqC 1.1 command
+                const diseqc11Port = $('#diseqc11').val();
+                const diseqc11Cmd = calculateDiSEqC11(diseqc11Port);
+                
+                // Combine both DiSEqC commands
+                const diseqcHex = combineDiSEqCCommands(diseqc10Cmd, diseqc11Cmd);
+                
+                // Prepare API parameters
+                // Get 3D Function state
+                const function3DEnabled = $('#function3D').is(':checked') ? 1 : 0;
+                
+                const apiParams = {
+                    state: 'on',
+                    mode: 'snr',
+                    freq: intermediateFreq,
+                    sr: symbolRate,
+                    pol: polValue,
+                    tone: tone,
+                    smart_lnb_enabled: function3DEnabled,
+                    dmd: 0,
+                    diseqc_hex: diseqcHex
+                };
+                
+                console.log('API Parameters:', apiParams);
+                console.log('Input Frequency:', inputFreq, '-> Intermediate Frequency:', intermediateFreq);
+                console.log('22K Setting:', tone22kSetting, '-> Tone:', tone);
+                console.log('Polarization:', polarization, '->', polValue);
+                console.log('3D Function enabled:', function3DEnabled, '(smart_lnb_enabled)');
+                console.log('DiSEqC 1.0 Port:', diseqc10Port, '-> Command:', diseqc10Cmd);
+                console.log('DiSEqC 1.1 Port:', diseqc11Port, '-> Command:', diseqc11Cmd);
+                console.log('Combined DiSEqC Hex:', diseqcHex);
+                
+                // Send API command
+                sendAPICommand(apiParams, function(success, response) {
+                    if (success) {
+                        isAnalyzing = true;
+                        $('#startAnalysis').prop('disabled', true);
+                        $('#stopAnalysis').prop('disabled', false);
+                        
+                        // Start SSE connection for real-time data
+                        startSSEConnection();
+                        
+                        // Update display with initial values
+                        updateSignalData();
+                        
+                        console.log('Signal analysis started successfully');
+                    } else {
+                        alert('Failed to start signal analysis. Please check receiver connection.');
+                        console.error('Failed to start analysis:', response);
+                    }
+                });
+            }
+
+            function stopSignalAnalysis() {
+                isAnalyzing = false;
+                $('#startAnalysis').prop('disabled', false);
+                $('#stopAnalysis').prop('disabled', true);
+                
+                // Stop SSE connection
+                stopSSEConnection();
+                
+                if (analysisInterval) {
+                    clearInterval(analysisInterval);
+                }
+                // Reset FPS display
+                currentFps = 0;
+                fpsCounter = 0;
+                lastFpsTimestamp = 0;
+                $('#fpsValue').text('-');
+                updateFpsStatusDot('fpsDot', 0);
+                // Hide lock label on stop without layout shift
+                $('#lockStatusLabel').css('visibility', 'hidden');
+            }
+
+            function updateSignalData() {
+                // Update analysis results with manual input values
+                const inputFreq = $('#manualFrequency').val() || '12500';
+                const symbolRate = $('#manualSymbolRate').val() || '27500';
+                const polarization = $('#polarization').val() || 'H';
+                
+                // Get selected L.O frequency and calculate intermediate frequency
+                const selectedLOFreq = $('#loFrequency').val();
+                let loFreqDisplay = '-';
+                let intermediateFreqDisplay = '-';
+                let toneDisplay = '-';
+                
+                if (selectedLOFreq) {
+                    const [lof1, lof2] = selectedLOFreq.split(',');
+                    const selectedText = $('#loFrequency option:selected').text();
+                    loFreqDisplay = selectedText;
+                    
+                    // Calculate intermediate frequency for display
+                    const freqCalc = calculateIntermediateFrequency(inputFreq, lof1, lof2);
+                    intermediateFreqDisplay = freqCalc.intermediateFreq + ' MHz';
+                    toneDisplay = freqCalc.tone === 1 ? 'ON' : 'OFF';
+                }
+                
+                $('#frequencyValue').text(intermediateFreqDisplay);
+                $('#symbolRateValue').text(symbolRate);
+                $('#fecValue').text('3/4');
+                $('#polarizationValue').text(polarization);
+                $('#loFrequencyValue').text(loFreqDisplay);
+                $('#toneValue').text(toneDisplay);
+            }
+
+            // Over-voltage handling
+            window.__overVoltageActive = false;
+            let overVoltageIntervalId = null;
+
+            function startOverVoltageSequence(psuMillivolts) {
+                try {
+                    window.__overVoltageActive = true;
+                    const volts = (psuMillivolts / 1000).toFixed(2);
+                    $('#ovlMeasured').text(volts + ' V');
+                    $('#overVoltageOverlay').css('display', 'flex');
+
+                    let remaining = 5;
+                    $('#ovlCountdown').text(String(remaining));
+                    if (overVoltageIntervalId) {
+                        clearInterval(overVoltageIntervalId);
+                    }
+                    overVoltageIntervalId = setInterval(function() {
+                        remaining -= 1;
+                        if (remaining <= 0) {
+                            clearInterval(overVoltageIntervalId);
+                            overVoltageIntervalId = null;
+                            $('#ovlCountdown').text('0');
+                            // Only shut down if still in over-voltage state
+                            if (window.__overVoltageActive) {
+                                sendShutdownCommand();
+                            }
+                        } else {
+                            $('#ovlCountdown').text(String(remaining));
+                        }
+                    }, 1000);
+                } catch (e) {
+                    console.error('Failed to start over-voltage sequence:', e);
+                }
+            }
+
+            function cancelOverVoltageSequence() {
+                try {
+                    if (overVoltageIntervalId) {
+                        clearInterval(overVoltageIntervalId);
+                        overVoltageIntervalId = null;
+                    }
+                    window.__overVoltageActive = false;
+                    $('#overVoltageOverlay').css('display', 'none');
+                } catch (e) {
+                    console.error('Failed to cancel over-voltage sequence:', e);
+                }
+            }
+
+            function sendShutdownCommand() {
+                const ip = getReceiverIP();
+                const url = `http://${ip}/public?command=sleepStb&state=on`;
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    timeout: 5000,
+                    complete: function() {
+                        console.log('Shutdown command sent');
+                        // Hide the overlay after issuing shutdown
+                        $('#overVoltageOverlay').css('display', 'none');
+                        window.__overVoltageActive = false;
+                    }
+                });
+            }
+
+            // Over Load (lnb_current) handling
+            window.__overLoadActive = false;
+            let overLoadIntervalId = null;
+
+            function startOverLoadSequence(lnbMilliAmps) {
+                try {
+                    window.__overLoadActive = true;
+                    $('#olMeasured').text(String(lnbMilliAmps) + ' mA');
+                    $('#overLoadOverlay').css('display', 'flex');
+
+                    let remaining = 5;
+                    $('#olCountdown').text(String(remaining));
+                    if (overLoadIntervalId) {
+                        clearInterval(overLoadIntervalId);
+                    }
+                    overLoadIntervalId = setInterval(function() {
+                        remaining -= 1;
+                        if (remaining <= 0) {
+                            clearInterval(overLoadIntervalId);
+                            overLoadIntervalId = null;
+                            $('#olCountdown').text('0');
+                            if (window.__overLoadActive) {
+                                sendShutdownCommand();
+                            }
+                        } else {
+                            $('#olCountdown').text(String(remaining));
+                        }
+                    }, 1000);
+                } catch (e) {
+                    console.error('Failed to start over-load sequence:', e);
+                }
+            }
+
+            function cancelOverLoadSequence() {
+                try {
+                    if (overLoadIntervalId) {
+                        clearInterval(overLoadIntervalId);
+                        overLoadIntervalId = null;
+                    }
+                    window.__overLoadActive = false;
+                    $('#overLoadOverlay').css('display', 'none');
+                } catch (e) {
+                    console.error('Failed to cancel over-load sequence:', e);
+                }
+            }
+
+            // Initialize menu
+            menuCreatefromTree();
+            
+            // Wait for device to be ready before initializing database
+            document.addEventListener('deviceready', function() {
+                console.log('Device ready, initializing database...');
+                initDatabase();
+            }, false);
+            
+            // Fallback for browser testing
+            if (typeof cordova === 'undefined') {
+                console.log('Cordova not available, initializing database directly...');
+                initDatabase();
+            }
+        });
+    </script>
+
+    <style>
+        /* Global Background */
+        body {
+            background-color: #f8f9fa !important;
+        }
+        
+        #row_content {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        .wrapper-group {
+            background-color: #f8f9fa;
+        }
+        
+        .signal-quality-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .signal-bar {
+            flex: 1;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .signal-level {
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000 0%, #ffff00 50%, #00ff00 100%);
+            transition: width 0.3s ease;
+        }
+
+        .signal-value {
+            min-width: 50px;
+            text-align: right;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+            display: inline-block;
+        }
+
+        .analysis-results {
+            margin-top: 15px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .result-label {
+            font-weight: bold;
+        }
+
+        .result-value {
+            color: #666;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-top: 5px;
+            background-color: white;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .input-row {
+            display: flex !important;
+            gap: 10px;
+            align-items: flex-end;
+            flex-wrap: nowrap;
+            width: 100%;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            float: none !important;
+        }
+
+        .input-group.frq {
+            flex: 0 0 40%;
+            width: 40%;
+        }
+
+        .input-group.sr {
+            flex: 0 0 40%;
+            width: 40%;
+        }
+
+        .input-group.pol {
+            flex: 0 0 15%;
+            width: 15%;
+        }
+
+        .input-label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* Override parent container styles that might interfere */
+        .wrapper-group .row.clearfix {
+            display: block;
+        }
+
+        .wrapper-group .row.clearfix .input-row {
+            display: flex !important;
+        }
+
+        /* Force horizontal layout for input row */
+        .wrapper-group .row .input-row {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: flex-end !important;
+        }
+
+        .wrapper-group .row .input-row .input-group {
+            float: none !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .form-input-small {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .form-input-small:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .form-select-small {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 5px;
+            background-color: white;
+        }
+
+        .form-select-small:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .input-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .input-group.frq,
+            .input-group.sr,
+            .input-group.pol {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* New Control Panel Styles */
+        .control-panel {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Information Display Section - 5 Columns Layout */
+        .info-display-5cols {
+            background-color: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .info-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .info-col:first-child {
+            width: 140px;
+        }
+
+        .info-col:nth-child(2) {
+            width: 80px;
+        }
+
+        .info-col:nth-child(3) {
+            width: 120px;
+        }
+
+        .info-col:nth-child(4) {
+            width: 80px;
+            align-items: flex-start;
+        }
+
+        .info-col.snr-col {
+            flex: 0 0 80px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 2px 0;
+            min-height: 20px;
+            gap: 4px;
+        }
+
+        .info-label {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+            line-height: 18px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.2;
+            font-variant-numeric: tabular-nums;
+            min-width: 40px;
+            display: inline-block;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #ff4444;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .status-dot.green {
+            background-color: #4caf50;
+        }
+
+        .status-dot.red {
+            background-color: #ff4444;
+        }
+
+        /* Yellow status for low LM values */
+        .status-dot.yellow {
+            background-color: #ffeb3b;
+        }
+
+        /* Orange status for medium FPS */
+        .status-dot.orange {
+            background-color: #f9b233;
+        }
+
+        /* Slightly shift PSU row (icon + label) left */
+        .info-col:nth-child(3) .info-item:first-child {
+            margin-left: -4px;
+        }
+
+        /* PSU power icon states */
+        .power-icon {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            margin-right: 0px;
+            color: #9e9e9e; /* default off */
+        }
+        .power-icon .power-svg { width: 18px; height: 18px; display: block; fill: currentColor; }
+        .power-icon.off {
+            color: #9e9e9e; /* grey for off */
+        }
+        .power-icon.on {
+            color: #4caf50; /* green for on */
+        }
+        .power-icon.danger {
+            color: #f44336; /* red for danger */
+            animation: danger-blink 1s infinite;
+        }
+        @keyframes danger-blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .info-value.large-value {
+            font-size: 48px;
+            font-weight: bold;
+            color: #4caf50;
+            text-align: center;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            min-width: 80px;
+            display: inline-block;
+        }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            gap: 5px;
+            flex-wrap: nowrap;
+            width: 100%;
+        }
+
+        /* First row with equal spacing */
+        .control-row:first-child {
+            justify-content: space-evenly;
+            gap: 8px;
+        }
+
+        .control-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .control-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 0;
+            padding: 0 2px;
+            box-sizing: border-box;
+        }
+
+        /* Small width elements - 22K and LNB Power */
+        .control-group.small-width {
+            flex: 0 0 20%;
+            max-width: 80px;
+        }
+
+        /* L.O Frequency group - maintains original width */
+        .control-group.lo-frequency-group {
+            flex: 0 0 50%;
+            max-width: 200px;
+        }
+
+        .control-group.lo-frequency-group .form-select-small {
+            font-size: 12px;
+            padding: 6px 8px;
+        }
+
+        .control-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 500;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        /* Ensure proper spacing and alignment for mobile */
+        .control-group .form-select-small,
+        .control-group .motor-toggle {
+            width: 100%;
+            max-width: 100px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        /* Specific styling for each control type */
+        #tone22k,
+        #lnbPower,
+        #diseqc10,
+        #diseqc11 {
+            font-weight: 500 !important;
+        }
+
+        /* 3D Function toggle - natural width */
+        .control-group .toggle-switch {
+            width: auto;
+            max-width: none;
+            margin: 0 auto;
+        }
+
+        .control-group .form-select-small {
+            font-size: 12px;
+            padding: 4px 6px;
+            font-weight: 500;
+        }
+
+        .control-group .motor-toggle {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .control-group .motor-toggle label {
+            padding: 4px 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Toggle Switch Styles */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        /* 3D Function specific styling - natural width */
+        .control-group:first-child .toggle-switch {
+            width: 50px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle-input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-label {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .toggle-label:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .toggle-input:checked + .toggle-label {
+            background-color: #2196F3;
+        }
+
+        .toggle-input:checked + .toggle-label:before {
+            transform: translateX(26px);
+        }
+
+        /* Motor Toggle Styles */
+        .motor-toggle {
+            display: flex;
+            background: #e9ecef;
+            border-radius: 6px;
+            padding: 2px;
+            width: 100%;
+        }
+
+        .motor-toggle input[type="radio"] {
+            display: none;
+        }
+
+        .motor-toggle label {
+            flex: 1;
+            text-align: center;
+            padding: 6px 8px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .motor-toggle input[type="radio"]:checked + label {
+            background: #2196F3;
+            color: white;
+        }
+
+        .motor-toggle input[type="radio"]:not(:checked) + label:hover {
+            background: #dee2e6;
+        }
+
+        /* Mobile-first responsive design */
+        .control-row {
+            display: flex !important;
+            flex-direction: row !important;
+            justify-content: space-between !important;
+            align-items: flex-start !important;
+            width: 100% !important;
+            gap: 3px !important;
+        }
+
+        .control-group {
+            flex: 1 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            padding: 0 1px !important;
+        }
+
+        /* 3D Function group - natural width, no flex shrinking */
+        .control-group:first-child {
+            flex: 0 0 auto !important;
+            min-width: auto !important;
+        }
+
+        /* Ensure 3 elements per row on all screen sizes */
+        @media (max-width: 480px) {
+            .control-row {
+                gap: 2px !important;
+            }
+            
+            .control-group {
+                padding: 0 !important;
+            }
+
+            /* Small width elements for mobile */
+            .control-group.small-width {
+                flex: 0 0 18% !important;
+                max-width: 70px !important;
+            }
+
+            /* L.O Frequency group for mobile - expanded width */
+            .control-group.lo-frequency-group {
+                flex: 0 0 65% !important;
+                max-width: 220px !important;
+            }
+
+            .control-group.lo-frequency-group .form-select-small {
+                font-size: 11px !important;
+                padding: 5px 8px !important;
+            }
+
+            /* Information Display for mobile - 5 columns */
+            .info-display-5cols {
+                gap: 4px !important;
+                padding: 8px !important;
+            }
+
+            .info-col {
+                gap: 4px !important;
+            }
+
+            .info-col:first-child {
+                width: 116px !important;
+            }
+
+            .info-col:nth-child(2) {
+                width: 65px !important;
+            }
+
+            .info-col:nth-child(3) {
+                width: 90px !important;
+            }
+
+            .info-col:nth-child(4) {
+                width: 60px !important;
+                align-items: flex-start !important;
+            }
+
+            .info-col.snr-col {
+                flex: 0 0 60px !important;
+            }
+
+            .info-item {
+                gap: 3px !important;
+                min-height: 18px !important;
+                padding: 1px 0 !important;
+            }
+
+            .info-label {
+                font-size: 12px !important;
+                line-height: 1.1 !important;
+            }
+
+            .info-value {
+                font-size: 12px !important;
+                line-height: 1.1 !important;
+                font-variant-numeric: tabular-nums !important;
+                min-width: 30px !important;
+                display: inline-block !important;
+            }
+
+            .info-value.large-value {
+                font-size: 45px !important;
+                font-variant-numeric: tabular-nums !important;
+                min-width: 60px !important;
+                display: inline-block !important;
+            }
+
+            .status-dot {
+                width: 9px !important;
+                height: 9px !important;
+            }
+            
+            .control-label {
+                font-size: 10px !important;
+                margin-bottom: 4px !important;
+            }
+            
+            .control-group .form-select-small {
+                font-size: 12px !important;
+                padding: 3px 4px !important;
+                font-weight: 500 !important;
+            }
+            
+            .control-group .motor-toggle label {
+                padding: 3px 4px !important;
+                font-size: 12px !important;
+                font-weight: 500 !important;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .control-row {
+                gap: 5px !important;
+            }
+            
+            .control-group {
+                padding: 0 2px !important;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            /* Medium screens - tablets */
+            .control-group.lo-frequency-group {
+                flex: 0 0 55% !important;
+                max-width: 180px !important;
+            }
+            
+            .control-group.lo-frequency-group .form-select-small {
+                font-size: 11px !important;
+                padding: 5px 7px !important;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .control-row {
+                gap: 10px !important;
+            }
+            
+            .control-group {
+                padding: 0 5px !important;
+            }
+        }
+
+        /* L.O Frequency specific styling */
+        #loFrequency {
+            width: 50% !important;
+            font-size: 12px !important;
+            padding: 6px 10px !important;
+            height: auto !important;
+            max-height: 32px !important;
+            border: 1px solid #ddd !important;
+            border-radius: 4px !important;
+            background-color: white !important;
+        }
+
+        /* L.O Frequency wrapper styling */
+        .wrapper-text:has(#loFrequency) {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: flex-start !important;
+        }
+
+        .my_select-wrapper-text {
+            font-size: 12px !important;
+            margin-bottom: 5px !important;
+            color: #666 !important;
+        }
+
+        /* Align Signal Quality header with Signal Strength header */
+        #signalQualityHeader {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 40px;
+        }
+
+        /* Lock status label */
+        .lock-status-label {
+            color: #4caf50;
+            font-weight: 700;
+            margin-left: 8px;
+            visibility: hidden; /* reserve space to avoid layout jumps */
+        }
+        /* Over Voltage Modal */
+        .ovl-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .ovl-modal {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 16px 18px;
+            width: 90%;
+            max-width: 360px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            border: 2px solid #f44336;
+        }
+        .ovl-modal-content { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .ovl-texts { flex: 1 1 auto; }
+        .ovl-icon { flex: 0 0 auto; color: #f44336; }
+        .ovl-icon svg { width: 56px; height: 56px; display: block; fill: currentColor; }
+        .ovl-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #f44336;
+            margin: 0 0 8px 0;
+        }
+        .ovl-text {
+            font-size: 14px;
+            color: #333;
+            margin: 6px 0;
+            line-height: 1.4;
+        }
+        .ovl-strong { font-weight: 700; }
+        .ovl-countdown {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* Over Load Modal */
+        .ol-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .ol-modal {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 16px 18px;
+            width: 90%;
+            max-width: 360px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            border: 2px solid #ff9800;
+        }
+        .ol-modal-content { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+        .ol-texts { flex: 1 1 auto; }
+        .ol-icon { flex: 0 0 auto; color: #ff9800; }
+        .ol-icon svg { width: 56px; height: 56px; display: block; fill: currentColor; }
+        .ol-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff9800;
+            margin: 0 0 8px 0;
+        }
+        .ol-text {
+            font-size: 14px;
+            color: #333;
+            margin: 6px 0;
+            line-height: 1.4;
+        }
+        .ol-strong { font-weight: 700; }
+        .ol-countdown {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #333;
+        }
+    </style>
+    <!-- Over Voltage Modal DOM -->
+    <div id="overVoltageOverlay" class="ovl-modal-overlay">
+        <div class="ovl-modal">
+            <div class="ovl-modal-content">
+                <div class="ovl-texts">
+                    <div class="ovl-title">Over voltage</div>
+                    <div class="ovl-text">Measured value: <span id="ovlMeasured" class="ovl-strong">-</span></div>
+                    <div class="ovl-text">The STB will be forced to shut down.</div>
+                    <div class="ovl-countdown">Shutting down in <span id="ovlCountdown">5</span>s</div>
+                </div>
+                <div class="ovl-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M1 21h22L12 2 1 21zm12-3h-2v2h2v-2zm0-6h-2v5h2v-5z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Over Load Modal DOM -->
+    <div id="overLoadOverlay" class="ol-modal-overlay">
+        <div class="ol-modal">
+            <div class="ol-modal-content">
+                <div class="ol-texts">
+                    <div class="ol-title">Over Load</div>
+                    <div class="ol-text">Measured current: <span id="olMeasured" class="ol-strong">-</span></div>
+                    <div class="ol-text">The STB will be forced to shut down.</div>
+                    <div class="ol-countdown">Shutting down in <span id="olCountdown">5</span>s</div>
+                </div>
+                <div class="ol-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <!-- Yellow triangle background -->
+                        <path d="M12 2L1 21h22L12 2z" fill="#FFD700" stroke="#000" stroke-width="2"/>
+                        <!-- Black lightning bolt -->
+                        <path d="M13 11h3l-6 8 1.5-6H9l3-6z" fill="#000"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

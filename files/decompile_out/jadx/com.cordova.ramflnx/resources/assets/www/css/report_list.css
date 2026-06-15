@@ -1,0 +1,671 @@
+  :root {
+      --black: #000000;
+      --red: #e30613;
+      --yellow: #f9b233;
+      --green: #37b449;
+      --gray: #dadada;
+      --red-bar: var(--red);
+      --yellow-bar: var(--yellow);
+      --green-bar: var(--green);
+      --white: #ffffff;
+      --white-bar: #ffffff;
+      --gray-bar: var(--gray);
+      --blue: #2daae1;
+      --label-bad: #f9caca;
+      --label-good: #fdf1b4;
+      --circle-bad-fill: #E30613;
+      --circle-yellow-fill: #F2CB00;
+      --circle-fine-fill: #37B449;
+  }
+
+  html {
+      font-size: 16px;
+  }
+
+  body {
+      margin: 0.3% 2.4%;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      font-size: 1rem;
+  }
+
+  tr {
+      height: 1.55rem;
+  }
+
+  #spect_V,
+  #spect_V22,
+  #spect_H,
+  #spect_H22 {
+      width: 100%;
+  }
+
+  #graph_V,
+  #graph_V22,
+  #graph_H,
+  #graph_H22 {
+      color: #1CA9C9;
+      background-color: #F5FFFA;
+      border: 2px solid;
+  }
+
+  .report-wrapper-result {
+      width: calc(100%-4px);
+      border-collapse: collapse;
+      margin: 1%;
+  }
+
+  .sp {
+      overflow-x: scroll;
+  }
+
+  .position-relative {
+      position: relative;
+  }
+
+  .base-information {
+      font-size: 0.84rem;
+      line-height: 1.1rem;
+      color: #878787;
+      border-top: 1px solid #000000;
+      border-bottom: 1px solid #7f7f7f;
+      margin: 3% -2.4% 0 -2.4%;
+      padding: 1.2% 4.8% 1.2% 4.8%;
+  }
+
+  .date-row {
+      color: #000000;
+  }
+
+  span.engineering-circle {
+      font-size: 1.2rem;
+      line-height: 1.1rem;
+      margin-right: 2px;
+  }
+
+  .sat-row {
+      color: #000000;
+  }
+
+  .report-row-wrapper {
+      border-bottom: 1px solid #7f7f7f;
+      margin: 0% -2.4% 0 -2.4%;
+      line-height: 1.3rem;
+  }
+
+  .report-row-wrapper.open .report-wrapper-title {
+      border-bottom: 1px solid #3f3f3f;
+      background: #dadada;
+  }
+
+  .report-row-wrapper.open .report-wrapper-title .title-row-title {
+      color: #000000;
+  }
+
+  .report-row-wrapper.open .report-wrapper-title .title-row-value {
+      text-indent: -9999px;
+  }
+
+  .report-wrapper-title {
+      padding: 3% 3% 1.4% 4.8%;
+  }
+
+  *:before,
+  *:after {
+      -webkit-box-sizing: border-box;
+      box-sizing: border-box;
+  }
+
+  .clearfix:after {
+      content: ".";
+      display: block;
+      height: 0;
+      clear: both;
+      visibility: hidden;
+  }
+
+  .clearfix:before,
+  .clearfix:after {
+      display: table;
+      content: " ";
+  }
+
+  .clearfix:after {
+      clear: both;
+  }
+
+  .status-image-wrapper {
+      width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      background: var(--gray);
+      display: inline-block;
+      float: left;
+  }
+
+  .status-image-wrapper.bad {
+      background: var(--circle-bad-fill);
+  }
+
+  .status-image-wrapper.good {
+      background: var(--circle-yellow-fill);
+  }
+
+  .status-image-wrapper.fine {
+      background: var(--circle-fine-fill);
+  }
+
+  .status-image-wrapper.spec {
+      background: var(--blue);
+  }
+
+  .status-image {}
+
+  .title-row-title {
+      float: left;
+      font-weight: bold;
+      color: #878787;
+      font-size: 1rem;
+      margin-left: 2.4%;
+  }
+
+  .title-row-value {
+      float: right;
+      font-size: 1.5rem;
+      color: #000000;
+      font-weight: bold;
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3C!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0) --%3E%3C!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN' 'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3E%3Csvg version='1.1' id='Layer_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' width='18.889px' height='25.105px' viewBox='0 0 18.889 25.105' enable-background='new 0 0 18.889 25.105' xml:space='preserve'%3E%3Cg%3E%3Cdefs%3E%3Crect id='SVGID_1_' x='-125.111' y='-640.728' width='1080' height='2400'/%3E%3C/defs%3E%3CclipPath id='SVGID_2_'%3E%3Cuse xlink:href='%23SVGID_1_' overflow='visible'/%3E%3C/clipPath%3E%3Cpolygon clip-path='url(%23SVGID_2_)' fill='%23818285' points='9.889,25.272 0.889,0 18.889,0 '/%3E%3C/g%3E%3C/svg%3E%0A");
+      background-size: 8px 8px;
+      background-position: right;
+      padding-right: 3.4%;
+      min-height: 25px;
+  }
+
+  .not-collapse .title-row-value,
+  .disabled-default .title-row-value {
+      background: transparent;
+  }
+
+  .open .title-row-value {
+      background-repeat: no-repeat;
+      background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' encoding='utf-8'%3F%3E%3C!-- Generator: Adobe Illustrator 16.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0) --%3E%3C!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN' 'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'%3E%3Csvg version='1.1' id='Layer_1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' x='0px' y='0px' width='18.889px' height='25.105px' viewBox='0 0 18.889 25.105' enable-background='new 0 0 18.889 25.105' xml:space='preserve'%3E%3Cg%3E%3Cg%3E%3Cdefs%3E%3Crect id='SVGID_1_' x='-125.111' y='-640.728' width='1080' height='2399.999'/%3E%3C/defs%3E%3CclipPath id='SVGID_2_'%3E%3Cuse xlink:href='%23SVGID_1_' overflow='visible'/%3E%3C/clipPath%3E%3Cpolygon clip-path='url(%23SVGID_2_)' fill='%23818285' points='18.889,25.272 0.889,25.272 9.889,0 '/%3E%3C/g%3E%3C/g%3E%3C/svg%3E%0A");
+      background-size: 8px 8px;
+      background-position: right;
+  }
+
+  .report-wrapper-result {
+      display: none;
+  }
+
+  .report-row-wrapper.open .report-wrapper-result {
+      display: block;
+  }
+
+  .pe-wrapper table {
+      margin-left: 30% !important;
+  }
+
+  .report-wrapper-result table {
+      width: 100%;
+      /*95.2%;*/
+      border-collapse: collapse;
+      margin: 1%;
+      /*2.4%;
+    /*overflow: hidden;*/
+  }
+
+  .row-transponders .transponders-wrapper table tr > td {
+      font-weight: normal !important;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td {
+      font-weight: bold !important;
+      font-size: 0.75rem !important;
+      line-height: 1rem !important;
+      text-align: center;
+      vertical-align: text-top;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td .trans-rssi-r,
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td .trans-lock-r,
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td .trans-cn-r,
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td .trans-lm-r {
+      font-size: 0.55rem !important;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td:nth-child(4),
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td:nth-child(5) {
+      background: none;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:first-child,
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(3),
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(4),
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(5) {
+      background: #ededed;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:first-child {
+      border: 0;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr:first-child > td:first-child .tp-name {
+      border: 0;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:first-child .tp-name {
+      border: 1px solid #878787;
+      line-height: 2rem;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr:not(:first-child) > td:first-child .tp-name {
+      background-color: var(--white);
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(2),
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(3),
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(5),
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(6),
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(7),
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(8) {
+      font-size: 1rem;
+      padding: 0 0;
+  }
+  /*.report-wrapper-result .transponders-wrapper table tr:first-child > td:nth-child(6) {
+    padding-right: 20%;/*1rem;
+}*/
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(4) .tp-value {
+      font-size: 0.62rem;
+      font-weight: bold;
+      line-height: 0.75rem;
+      padding: 4px 1px;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(1) {
+      width: 32%;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(2) {
+      width: 8%;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(3) {
+      width: 8%;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(4) {
+      width: 13%;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(5) {
+      width: 10%;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(6) {
+      width: 10%;
+      text-align: left;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(7) {
+      width: 10%;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr > td:nth-child(8) {
+      width: 2%;
+  }
+
+  .report-wrapper-result table tr td > .inline-bar {
+      z-index: 2;
+      position: relative;
+  }
+
+  .report-wrapper-result table tr > td.border-td-new.divergence,
+  .report-wrapper-result table tr > td.border-td-new.average {
+      text-align: right;
+  }
+  /*td.border-td-new .divergence-span,
+td.border-td-new .average-span {*/
+
+  .divergence-span,
+  .average-span {
+      color: #878787;
+      font-size: 0.75rem !important;
+      text-align: right !important;
+      font-weight: bold;
+      font-stretch: initial !important;
+      width: 4.2rem;
+      line-height: 0.7rem;
+      /*bottom: 0.1rem;  0.4rem;
+      vertical-align: bottom;*/
+      margin-right: 0.2rem;
+  }
+
+  .average-span {}
+
+  .report-wrapper-result table tr > td:first-child {
+      width: 32%;
+      /* 28%;*/
+      text-align: center;
+      font-size: 0.9rem;
+      /*line-height: 1.5rem;*/
+      padding: 0;
+      font-stretch: condensed;
+  }
+
+  .report-wrapper-result table tr > td:nth-child(2) {
+      width: 54%;
+  }
+
+  .report-wrapper-result table tr > td:nth-child(3) {
+      width: 16.6%;
+      padding-right: 2.4%;
+      text-align: right;
+      font-weight: bold;
+      color: #000000;
+      font-size: 1rem;
+  }
+
+  .divergence-value,
+  .average-value {
+      font-weight: bold;
+      color: #000000;
+      font-size: 1rem;
+      position: absolute;
+      z-index: 12;
+  }
+
+  .divergence-value,
+  .average-value {
+      line-height: 0.7rem;
+  }
+
+  .pe-wrapper,
+  .scale-wrapper {
+      overflow-x: hidden;
+  }
+
+  .border-td {
+      border: 1px solid #7f7f7f;
+  }
+
+  .border-td-new {
+      padding: 10px;
+      text-align: right;
+      border: 0.05rem solid transparent;
+      border-bottom: none;
+  }
+
+  .inline-bar {
+      margin-left: -1px;
+      position: relative;
+      height: 10px;
+      min-width: 100px;
+      overflow: hidden;
+      border: 0.5px solid var(--black);
+      border-left: none;
+  }
+
+  .bar-line {
+      float: left;
+      height: 100%;
+  }
+
+  .bar-line-absolute {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      z-index: 10;
+  }
+
+  .no-border {
+      border-color: transparent;
+  }
+
+  .border-black {
+      border: 1px solid var(--black);
+      height: 8px;
+  }
+
+  .red-bar {
+      background-color: var(--red-bar);
+  }
+
+  .yellow-bar {
+      background-color: var(--yellow-bar);
+  }
+
+  .green-bar {
+      background-color: var(--green-bar);
+  }
+
+  .white-bar {
+      background-color: var(--white-bar);
+  }
+
+  .gray-bar {
+      background-color: var(--gray-bar);
+  }
+
+  .row-transponders .td-bad .tp-value {
+      color: var(--white);
+  }
+
+  .row-transponders .td-good .tp-value {
+      color: var(--black);
+  }
+
+  .row-transponders .td-fine .tp-value {
+      color: var(--white);
+  }
+
+  .row-transponders .td-bad .tp-value,
+  .td-bad {
+      background-color: var(--red);
+  }
+
+  .row-transponders .td-good .tp-value,
+  .td-good {
+      background-color: var(--yellow);
+  }
+
+  .row-transponders .td-fine .tp-value,
+  .td-fine {
+      background-color: var(--green);
+  }
+
+  .row-transponders .error-background-bad {
+      background: #ffffff;
+  }
+
+  .row-transponders .td-bad .tp-value,
+  .row-transponders .td-good .tp-value,
+  .row-transponders .td-fine .tp-value {
+      line-height: 2rem;
+  }
+
+  .row-transponders .tp-value {
+      text-align: center;
+      font-size: 0.9rem;
+      width: 95%;
+      margin: 0 auto;
+  }
+
+  .row-transponders td.td-bad,
+  .row-transponders td.td-good,
+  .row-transponders td.td-fine,
+  .row-transponders .error-background-bad,
+  .row-transponders .error-background-good {
+      background: none;
+  }
+
+  .row-transponders .report-wrapper-result table tr > td:nth-child(3) {
+      padding: 0;
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr:not(:first-child) > td.error-background-bad .tp-name,
+  /*.report-wrapper-result .transponders-wrapper table tr:first-child > td:first-child.error-background-bad .tp-name,*/
+
+  .row-transponders .error-background-bad .tp-name,
+  .error-background-bad,
+  .error-background-red {
+      background-color: var(--label-bad);
+  }
+
+  .report-wrapper-result .transponders-wrapper table tr:not(:first-child) > td.error-background-good .tp-name,
+  /*.report-wrapper-result .transponders-wrapper table tr:first-child > td:first-child.error-background-good .tp-name,*/
+
+  .row-transponders .error-background-good .tp-name,
+  .error-background-good,
+  .error-background-yellow {
+      background-color: var(--label-good);
+  }
+
+  .pe-row {
+      width: calc(6% - 2px);
+      height: 95%;
+      top: 0px;
+      /*  left: 1px;*/
+      position: absolute;
+  }
+
+  .transponders-wrapper .pe-row {
+      width: 70%;
+      /*calc(50% - 2px);*/
+  }
+
+  .vertical-line {
+      position: absolute;
+      width: 2px;
+      background-color: var(--blue);
+      z-index: 11;
+      transform: translateX(-1px);
+  }
+
+  .err-3d-wrapper .vertical-line {
+      height: 140%;
+      left: 50%;
+      top: 30%;
+  }
+
+  .err-3d-wrapper .vertical-line-text {
+      left: 50%;
+  }
+
+  .black-line {
+      background-color: #7f7f7f;
+      width: 0.5px;
+      z-index: 1;
+  }
+
+  .vertical-line-text {
+      position: absolute;
+      color: var(--blue);
+      z-index: 12;
+      font-size: 0.75rem;
+      font-weight: bold;
+      top: -9px;
+      transform: translateX(-50%);
+  }
+
+  .row-carrier-offset tr:nth-child(3) td:nth-child(2) .vertical-line {
+      left: calc(50% - 1px);
+      top: 0;
+  }
+
+  .row-carrier-offset tr:last-child td:nth-child(2) .vertical-line-text {
+      left: 50%;
+      bottom: -9px;
+      top: unset;
+  }
+
+  .lnb-ma-wrapper .line-1,
+  .lnb-ma-wrapper .line-2 {
+      top: 30%;
+      height: 140%;
+  }
+
+  .lnb-v-wrapper .line-1 {
+      top: 30%;
+      height: 340%;
+  }
+
+  .lnb-3d-v-wrapper .line-1 {
+      top: 30%;
+      height: 340%;
+  }
+
+  .rssi-wrapper .line-1,
+  .rssi-wrapper .line-2,
+  .cnr-wrapper .line-1,
+  .cnr-wrapper .line-2,
+  .lm-cnr-wrapper .line-1,
+  .lm-cnr-wrapper .line-2 {
+      top: auto;
+      /* 0; */
+  }
+
+  .rssi-wrapper .line-3,
+  .rssi-wrapper .line-4,
+  .cnr-wrapper .line-3,
+  .cnr-wrapper .line-4,
+  .lm-cnr-wrapper .line-3,
+  .lm-cnr-wrapper .line-4 {
+      top: auto;
+      /* -100%; */
+  }
+
+  .pe-wrapper.show-with-channels tr,
+  .pe-wrapper.show-errors tr,
+  .transponders-wrapper.show-with-channels tr,
+  .transponders-wrapper.show-errors tr {
+      display: none;
+  }
+  /*.pe-wrapper.show-with-channels tr:first-child,
+.pe-wrapper.show-errors tr:first-child,*/
+
+  .pe-wrapper.show-with-channels tr.has-channels,
+  .pe-wrapper.show-errors tr.tr-error,
+  .transponders-wrapper.show-with-channels tr:first-child,
+  .transponders-wrapper.show-errors tr:first-child,
+  .transponders-wrapper.show-with-channels tr.has-channels,
+  .transponders-wrapper.show-errors tr.tr-error {
+      display: table-row;
+  }
+
+  .filter-row-1,
+  .filter-row-2 {
+      padding: 0 2%;
+      font-size: 0.83rem;
+      color: #878787;
+  }
+
+  .filter-row-1 {
+      border-bottom: 1px solid #7f7f7f;
+  }
+
+  div#button-wrapper {
+      margin-top: 15px;
+  }
+
+  span.min-span,
+  span.max-span {
+      position: absolute;
+      right: 5px;
+      top: -0.6rem;
+      z-index: 12;
+      font-weight: bold;
+      color: #878787;
+      font-size: 0.75rem;
+  }
+
+  .report-name {
+      font-weight: bold;
+      color: #878787;
+      font-size: 1rem;
+      text-align: center;
+      padding-bottom: 0.3rem;
+      margin: 0.5rem -2.4% 0% -2.4%;
+  }

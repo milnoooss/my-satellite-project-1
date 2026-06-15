@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>RAMF - Signal Waveform</title>
+    <meta name="description" content="RAMF Technologies">
+    <meta name="theme-color" content="#0172BE">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: content: file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' 'unsafe-inline' file:; img-src * data: content: blob: file:;">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="normal">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="cordova.js"></script>
+    <script src="js/diagnostic_standard_config.js"></script>
+    <script src="js/dish_config.js"></script>
+    <script src="js/lnb_3d_calibration.js"></script>
+    <script src="js/locales.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/menuTree.js"></script>
+</head>
+
+<body class="">
+    <div id="finder" class="s open-infos">
+        <div id="row_header" class="clearfix">
+            <div id="row_header2"><img class="sound_icon" src="images/sound_off.png">
+                <div id="title_header" class="have-tr sound" data-mlr-text="menu_33">Форма сигнала</div>
+            </div>
+            <div id="burger_header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            </div>
+            <div class="burger-toggle collapse"> </div>
+        </div>
+        <div id="row_content">
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text" data-mlr-text="tuning_antenna_2">Орбитальная позиция и спутник</div>
+                        <select name="my_select" id="my_select" class="form-select"> </select>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group hide-not-open-infos geter-trid clearfix">
+                <div class="wrapper-text geter clearfix">
+                    <div class="frequency-wrapper-text wrapper-text" data-mlr-text="tuning_antenna_3">Частота гетеродина</div>
+                    <select id="frequency" name="frequency" class="form-select">
+                        <option value="" style="display: none;"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">Signal Waveform Display</div>
+                        <div class="waveform-container">
+                            <canvas id="waveformCanvas" width="800" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">Waveform Controls</div>
+                        <div class="waveform-controls">
+                            <button class="btn btn-primary" id="startWaveform" data-mlr-text="tuning_antenna_4">Начать запись</button>
+                            <button class="btn btn-secondary" id="stopWaveform" data-mlr-text="tuning_antenna_5">Остановить</button>
+                            <button class="btn btn-info" id="clearWaveform">Очистить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">Waveform Settings</div>
+                        <div class="waveform-settings">
+                            <div class="setting-item">
+                                <label for="timeScale">Time Scale:</label>
+                                <select id="timeScale" class="form-select">
+                                    <option value="1">1 ms/div</option>
+                                    <option value="2">2 ms/div</option>
+                                    <option value="5">5 ms/div</option>
+                                    <option value="10" selected>10 ms/div</option>
+                                    <option value="20">20 ms/div</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="amplitudeScale">Amplitude Scale:</label>
+                                <select id="amplitudeScale" class="form-select">
+                                    <option value="0.1">0.1 V/div</option>
+                                    <option value="0.2">0.2 V/div</option>
+                                    <option value="0.5" selected>0.5 V/div</option>
+                                    <option value="1">1 V/div</option>
+                                    <option value="2">2 V/div</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">Signal Statistics</div>
+                        <div class="signal-stats" id="signalStats">
+                            <div class="stat-item">
+                                <span class="stat-label">Peak:</span>
+                                <span class="stat-value" id="peakValue">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">RMS:</span>
+                                <span class="stat-value" id="rmsValue">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Frequency:</span>
+                                <span class="stat-value" id="frequencyValue">-</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Period:</span>
+                                <span class="stat-value" id="periodValue">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize waveform functionality
+            const canvas = document.getElementById('waveformCanvas');
+            const ctx = canvas.getContext('2d');
+            let isRecording = false;
+            let waveformData = [];
+            let animationId;
+            let timeOffset = 0;
+
+            // Waveform controls
+            $('#startWaveform').on('click', function() {
+                if (!isRecording) {
+                    startWaveformRecording();
+                }
+            });
+
+            $('#stopWaveform').on('click', function() {
+                if (isRecording) {
+                    stopWaveformRecording();
+                }
+            });
+
+            $('#clearWaveform').on('click', function() {
+                clearWaveform();
+            });
+
+            // Settings change handlers
+            $('#timeScale, #amplitudeScale').on('change', function() {
+                redrawWaveform();
+            });
+
+            function startWaveformRecording() {
+                isRecording = true;
+                $('#startWaveform').prop('disabled', true);
+                $('#stopWaveform').prop('disabled', false);
+                
+                // Start generating waveform data
+                generateWaveformData();
+            }
+
+            function stopWaveformRecording() {
+                isRecording = false;
+                $('#startWaveform').prop('disabled', false);
+                $('#stopWaveform').prop('disabled', true);
+                
+                if (animationId) {
+                    cancelAnimationFrame(animationId);
+                }
+            }
+
+            function clearWaveform() {
+                waveformData = [];
+                timeOffset = 0;
+                redrawWaveform();
+                updateStatistics();
+            }
+
+            function generateWaveformData() {
+                if (!isRecording) return;
+
+                // Generate simulated signal data
+                const timeScale = parseFloat($('#timeScale').val());
+                const amplitudeScale = parseFloat($('#amplitudeScale').val());
+                
+                for (let i = 0; i < 100; i++) {
+                    const time = timeOffset + (i * timeScale / 10);
+                    const signal = Math.sin(time * 0.1) * amplitudeScale * 2 + 
+                                  Math.sin(time * 0.3) * amplitudeScale * 0.5 + 
+                                  (Math.random() - 0.5) * amplitudeScale * 0.1;
+                    
+                    waveformData.push({
+                        time: time,
+                        amplitude: signal
+                    });
+                }
+                
+                timeOffset += 10;
+                
+                // Keep only last 800 points for display
+                if (waveformData.length > 800) {
+                    waveformData = waveformData.slice(-800);
+                }
+                
+                redrawWaveform();
+                updateStatistics();
+                
+                if (isRecording) {
+                    animationId = requestAnimationFrame(generateWaveformData);
+                }
+            }
+
+            function redrawWaveform() {
+                // Clear canvas
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                if (waveformData.length === 0) return;
+                
+                const timeScale = parseFloat($('#timeScale').val());
+                const amplitudeScale = parseFloat($('#amplitudeScale').val());
+                
+                // Draw grid
+                ctx.strokeStyle = '#e0e0e0';
+                ctx.lineWidth = 1;
+                
+                // Horizontal grid lines
+                for (let i = 0; i <= 10; i++) {
+                    const y = (canvas.height / 10) * i;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(canvas.width, y);
+                    ctx.stroke();
+                }
+                
+                // Vertical grid lines
+                for (let i = 0; i <= 10; i++) {
+                    const x = (canvas.width / 10) * i;
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, canvas.height);
+                    ctx.stroke();
+                }
+                
+                // Draw waveform
+                ctx.strokeStyle = '#007bff';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                const centerY = canvas.height / 2;
+                const pixelsPerDiv = canvas.height / 10;
+                const timePerPixel = (timeScale * 10) / canvas.width;
+                
+                waveformData.forEach((point, index) => {
+                    const x = (index / waveformData.length) * canvas.width;
+                    const y = centerY - (point.amplitude / amplitudeScale) * pixelsPerDiv;
+                    
+                    if (index === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                
+                ctx.stroke();
+            }
+
+            function updateStatistics() {
+                if (waveformData.length === 0) {
+                    $('#peakValue').text('-');
+                    $('#rmsValue').text('-');
+                    $('#frequencyValue').text('-');
+                    $('#periodValue').text('-');
+                    return;
+                }
+                
+                const amplitudes = waveformData.map(point => point.amplitude);
+                const peak = Math.max(...amplitudes.map(Math.abs));
+                const rms = Math.sqrt(amplitudes.reduce((sum, val) => sum + val * val, 0) / amplitudes.length);
+                
+                // Calculate frequency (simplified)
+                const timeSpan = waveformData[waveformData.length - 1].time - waveformData[0].time;
+                const frequency = 1 / (timeSpan / 1000); // Convert to Hz
+                const period = timeSpan;
+                
+                $('#peakValue').text(peak.toFixed(3) + ' V');
+                $('#rmsValue').text(rms.toFixed(3) + ' V');
+                $('#frequencyValue').text(frequency.toFixed(1) + ' Hz');
+                $('#periodValue').text(period.toFixed(1) + ' ms');
+            }
+
+            // Initialize menu
+            menuCreatefromTree();
+        });
+    </script>
+
+    <style>
+        .waveform-container {
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #f8f9fa;
+        }
+
+        #waveformCanvas {
+            width: 100%;
+            height: 200px;
+            border: 1px solid #ccc;
+            background-color: white;
+        }
+
+        .waveform-controls {
+            margin-top: 15px;
+        }
+
+        .waveform-settings {
+            margin-top: 15px;
+        }
+
+        .setting-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .setting-item label {
+            min-width: 120px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .setting-item select {
+            flex: 1;
+            max-width: 200px;
+        }
+
+        .signal-stats {
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-label {
+            font-weight: bold;
+        }
+
+        .stat-value {
+            color: #666;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</body>
+
+</html>

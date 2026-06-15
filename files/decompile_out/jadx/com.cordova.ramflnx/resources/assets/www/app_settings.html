@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Settings (APP)</title>
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="cordova.js"></script>
+    <script src="js/locales.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/menuTree.js"></script>
+</head>
+<body>
+    <div id="finder" class="s open-infos">
+        <div id="row_header" class="clearfix">
+            <div id="row_header2"><img class="sound_icon" src="images/sound_off.png">
+                <div id="title_header" class="have-tr sound">Settings (APP)</div>
+            </div>
+            <div id="burger_header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            </div>
+            <div class="burger-toggle collapse"> </div>
+        </div>
+        <div id="row_content">
+            <div class="wrapper-group clearfix">
+                <div class="settings-container">
+                    <div class="settings-header">
+                        <h2>Settings (APP)</h2>
+                        <p>Configure application parameters</p>
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3>Signal Analysis</h3>
+                        <div class="setting-item">
+                            <div class="setting-label">
+                                <span class="setting-name">Over load mA</span>
+                                <span class="setting-description">Maximum LNB current threshold</span>
+                            </div>
+                            <div class="setting-control">
+                                <input type="number" id="overLoadThreshold" class="setting-input" min="1" step="1" placeholder="220" value="220">
+                                <span class="setting-unit">mA</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-actions">
+                        <button class="btn btn-primary" id="saveSettings">
+                            <span class="btn-text">Save Settings</span>
+                        </button>
+                        <div id="saveStatus" class="save-status">Settings saved successfully</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function() {
+            menuCreatefromTree();
+
+            let db = null;
+            function initDb(callback) {
+                try {
+                    if (window.sqlitePlugin) {
+                        db = window.sqlitePlugin.openDatabase({ name: 'ramf.db', location: 'default' });
+                    } else if (window.openDatabase) {
+                        db = window.openDatabase('ramf', '1.0', 'RAMF Database', 2 * 1024 * 1024);
+                    }
+                    if (!db) return;
+                    db.transaction(function(tx) {
+                        tx.executeSql('CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value TEXT)');
+                    }, function(err){ console.error('DB init error', err); }, function(){ if(callback) callback(); });
+                } catch(e) { console.error(e); }
+            }
+
+            function loadSettings() {
+                if (!db) return;
+                db.transaction(function(tx){
+                    tx.executeSql('SELECT value FROM app_settings WHERE key=?', ['overload_ma'], function(tx,res){
+                        if (res.rows.length > 0) {
+                            const val = parseInt(res.rows.item(0).value) || 220;
+                            $('#overLoadThreshold').val(val);
+                        }
+                    });
+                });
+            }
+
+            function saveSettings() {
+                if (!db) return;
+                const val = parseInt($('#overLoadThreshold').val()) || 220;
+                db.transaction(function(tx){
+                    tx.executeSql('INSERT OR REPLACE INTO app_settings (key, value) VALUES (?, ?)', ['overload_ma', String(val)]);
+                }, function(err){
+                    console.error('Save error', err);
+                }, function(){
+                    $('#saveStatus').addClass('show');
+                    setTimeout(() => $('#saveStatus').removeClass('show'), 2000);
+                });
+            }
+
+            $('#saveSettings').on('click', saveSettings);
+
+            document.addEventListener('deviceready', function(){ initDb(loadSettings); }, false);
+            if (typeof cordova === 'undefined') { initDb(loadSettings); }
+        });
+    </script>
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .settings-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        .settings-header {
+            background: linear-gradient(135deg, #0172BE 0%, #0163a4 100%);
+            color: white;
+            padding: 24px 32px;
+            text-align: center;
+        }
+        
+        .settings-header h2 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .settings-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .settings-section {
+            padding: 24px 32px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .settings-section:last-of-type {
+            border-bottom: none;
+        }
+        
+        .settings-section h3 {
+            margin: 0 0 20px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #0172BE;
+            padding-bottom: 8px;
+        }
+        
+        .setting-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        
+        .setting-label {
+            flex: 1;
+            margin-right: 20px;
+        }
+        
+        .setting-name {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .setting-description {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .setting-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .setting-input {
+            width: 120px;
+            padding: 10px 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        
+        .setting-input:focus {
+            outline: none;
+            border-color: #0172BE;
+            box-shadow: 0 0 0 3px rgba(1, 114, 190, 0.1);
+        }
+        
+        .setting-unit {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            min-width: 30px;
+        }
+        
+        .settings-actions {
+            padding: 24px 32px;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: #0172BE;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0163a4;
+            transform: translateY(-1px);
+        }
+        
+        .save-status {
+            color: #4caf50;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .save-status.show {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .settings-container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+            
+            .settings-header,
+            .settings-section,
+            .settings-actions {
+                padding: 20px;
+            }
+            
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            
+            .setting-label {
+                margin-right: 0;
+            }
+            
+            .setting-control {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            
+            .settings-actions {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+        }
+    </style>
+</body>
+</html>
+
+

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>RAMF - L.O Frequency List</title>
+    <meta name="description" content="RAMF Technologies">
+    <meta name="theme-color" content="#0172BE">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: content: file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' 'unsafe-inline' file:; img-src * data: content: blob: file:;">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="normal">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="cordova.js"></script>
+    <script src="js/diagnostic_standard_config.js"></script>
+    <script src="js/dish_config.js"></script>
+    <script src="js/lnb_3d_calibration.js"></script>
+    <script src="js/locales.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/menuTree.js"></script>
+</head>
+
+<body class="">
+    <div id="finder" class="s open-infos">
+        <div id="row_header" class="clearfix">
+            <div id="row_header2"><img class="sound_icon" src="images/sound_off.png">
+                <div id="title_header" class="have-tr sound" data-mlr-text="menu_34">Список частот L.O.</div>
+            </div>
+            <div id="burger_header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            </div>
+            <div class="burger-toggle collapse"> </div>
+        </div>
+        <div id="row_content">
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">Add New L.O Frequency</div>
+                        <div class="add-frequency-form">
+                            <div class="form-row no-wrap">
+                                <div class="form-group half-width">
+                                    <label for="lnbType">LNB Type:</label>
+                                    <select id="lnbType" class="form-input">
+                                        <option value="">Select LNB Type</option>
+                                        <option value="Ku-Band">Ku-Band</option>
+                                        <option value="C-Band">C-Band</option>
+                                        <option value="KA-BAND">KA-BAND</option>
+                                        <option value="OTHER">OTHER</option>
+                                    </select>
+                                </div>
+                                <div class="form-group half-width">
+                                    <label for="lnbName">LNB Name:</label>
+                                    <input type="text" id="lnbName" class="form-input" placeholder="e.g., Universal LNB">
+                                </div>
+                            </div>
+                            <div class="form-row no-wrap">
+                                <div class="form-group half-width">
+                                    <label for="lof1">LOF1 (MHz):</label>
+                                    <input type="number" id="lof1" class="form-input" placeholder="e.g., 9750">
+                                </div>
+                                <div class="form-group half-width">
+                                    <label for="lof2">LOF2 (MHz):</label>
+                                    <input type="number" id="lof2" class="form-input" placeholder="e.g., 10600">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <button class="btn btn-primary" id="addFrequency">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text">L.O Frequency List</div>
+                        <div class="frequency-list" id="frequencyList">
+                            <div class="list-header">
+                                <div class="header-lnb">LNB</div>
+                                <div class="header-name">LNB Name</div>
+                                <div class="header-lof1">LOF1 (MHz)</div>
+                                <div class="header-lof2">LOF2 (MHz)</div>
+                                <div class="header-actions">Actions</div>
+                            </div>
+                            <div class="list-content" id="listContent">
+                                <!-- Dynamic content will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit L.O Frequency</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editForm">
+                    <div class="form-group">
+                        <label for="editLnbType">LNB Type:</label>
+                        <select id="editLnbType" class="form-input" required>
+                            <option value="">Select LNB Type</option>
+                            <option value="Ku-Band">Ku-Band</option>
+                            <option value="C-Band">C-Band</option>
+                            <option value="KA-BAND">KA-BAND</option>
+                            <option value="OTHER">OTHER</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLnbName">LNB Name:</label>
+                        <input type="text" id="editLnbName" class="form-input" required>
+                    </div>
+                    <div class="form-row no-wrap">
+                        <div class="form-group half-width">
+                            <label for="editLof1">LOF1 (MHz):</label>
+                            <input type="number" id="editLof1" class="form-input" required>
+                        </div>
+                        <div class="form-group half-width">
+                            <label for="editLof2">LOF2 (MHz):</label>
+                            <input type="number" id="editLof2" class="form-input" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveEdit">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            let db = null;
+            
+            // Initialize SQLite database
+            function initDatabase() {
+                if (window.sqlitePlugin) {
+                    db = window.sqlitePlugin.openDatabase({
+                        name: 'ramf.db',
+                        location: 'default'
+                    });
+                } else {
+                    // Fallback for browser testing
+                    db = window.openDatabase('ramf', '1.0', 'RAMF Database', 2 * 1024 * 1024);
+                }
+                
+                createTable();
+            }
+
+            // Create L.O frequency table
+            function createTable() {
+                const createTableSQL = `
+                    CREATE TABLE IF NOT EXISTS lo_frequencies (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        lnb_type TEXT NOT NULL,
+                        lnb_name TEXT NOT NULL,
+                        lof1 INTEGER NOT NULL,
+                        lof2 INTEGER NOT NULL,
+                        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                    )
+                `;
+                
+                db.transaction(function(tx) {
+                    tx.executeSql(createTableSQL, [], function(tx, result) {
+                        console.log('Table created successfully');
+                        // Insert default frequencies if table is empty
+                        insertDefaultFrequencies();
+                        // Always load frequencies after table creation
+                        loadFrequencies();
+                    }, function(tx, error) {
+                        console.error('Error creating table: ' + error.message);
+                    });
+                });
+            }
+
+
+
+            // Insert default L.O frequencies
+            function insertDefaultFrequencies() {
+                const defaultFrequencies = [
+                    { lnb_type: 'Ku-Band', lnb_name: 'KU-BAND UNIVERSAL', lof1: 9750, lof2: 10600 },
+                    { lnb_type: 'C-Band', lnb_name: 'C-BAND UNIVERSAL', lof1: 5150, lof2: 5150 },
+                    { lnb_type: 'C-Band', lnb_name: 'C-Band Dual', lof1: 5150, lof2: 5750 },
+                    { lnb_type: 'KA-BAND', lnb_name: 'KA BAND', lof1: 20700, lof2: 20700 },
+                    { lnb_type: 'OTHER', lnb_name: 'DBS LNB', lof1: 11250, lof2: 11250 }
+                ];
+
+                db.transaction(function(tx) {
+                    // Check if table is empty
+                    tx.executeSql('SELECT COUNT(*) as count FROM lo_frequencies', [], function(tx, result) {
+                        const count = result.rows.item(0).count;
+                        if (count === 0) {
+                            // Insert default frequencies
+                            defaultFrequencies.forEach(function(freq) {
+                                tx.executeSql(
+                                    'INSERT INTO lo_frequencies (lnb_type, lnb_name, lof1, lof2) VALUES (?, ?, ?, ?)',
+                                    [freq.lnb_type, freq.lnb_name, freq.lof1, freq.lof2],
+                                    function(tx, result) {
+                                        console.log('Default frequency inserted: ' + freq.lnb_name);
+                                    },
+                                    function(tx, error) {
+                                        console.error('Error inserting default frequency: ' + error.message);
+                                    }
+                                );
+                            });
+                        }
+                        // Always load frequencies after checking/inserting
+                        loadFrequencies();
+                    });
+                });
+            }
+
+            // Ensure migration is complete before any database operations
+            function ensureMigrationComplete(callback) {
+                if (!db) {
+                    console.error('Database not initialized');
+                    return;
+                }
+
+                db.transaction(function(tx) {
+                    // Check if table has correct schema
+                    tx.executeSql('SELECT lnb_type FROM lo_frequencies LIMIT 1', [], function(tx, result) {
+                        console.log('Table has correct schema, proceeding');
+                        callback();
+                    }, function(tx, error) {
+                        console.log('Table needs migration, running migration...');
+                        
+                        // Backup existing data
+                        tx.executeSql('SELECT * FROM lo_frequencies', [], function(tx, result) {
+                            const existingData = [];
+                            for (let i = 0; i < result.rows.length; i++) {
+                                existingData.push(result.rows.item(i));
+                            }
+                            console.log('Backed up', existingData.length, 'existing records');
+                            
+                            // Drop and recreate table
+                            tx.executeSql('DROP TABLE lo_frequencies', [], function(tx, result) {
+                                console.log('Old table dropped');
+                                
+                                // Create new table with correct schema
+                                const createTableSQL = `
+                                    CREATE TABLE lo_frequencies (
+                                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                        lnb_type TEXT NOT NULL,
+                                        lnb_name TEXT NOT NULL,
+                                        lof1 INTEGER NOT NULL,
+                                        lof2 INTEGER NOT NULL,
+                                        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                                    )
+                                `;
+                                
+                                tx.executeSql(createTableSQL, [], function(tx, result) {
+                                    console.log('New table created with correct schema');
+                                    
+                                    // Restore data with LNB type
+                                    if (existingData.length > 0) {
+                                        restoreDataWithLnbType(tx, existingData, function() {
+                                            console.log('Migration completed successfully');
+                                            callback();
+                                        });
+                                    } else {
+                                        console.log('No data to restore');
+                                        callback();
+                                    }
+                                }, function(tx, error) {
+                                    console.error('Error creating new table:', error.message);
+                                    callback();
+                                });
+                            }, function(tx, error) {
+                                console.error('Error dropping table:', error.message);
+                                callback();
+                            });
+                        }, function(tx, error) {
+                            console.log('No existing data, creating new table');
+                            
+                            // Drop and recreate table
+                            tx.executeSql('DROP TABLE IF EXISTS lo_frequencies', [], function(tx, result) {
+                                const createTableSQL = `
+                                    CREATE TABLE lo_frequencies (
+                                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                        lnb_type TEXT NOT NULL,
+                                        lnb_name TEXT NOT NULL,
+                                        lof1 INTEGER NOT NULL,
+                                        lof2 INTEGER NOT NULL,
+                                        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                                    )
+                                `;
+                                
+                                tx.executeSql(createTableSQL, [], function(tx, result) {
+                                    console.log('New table created');
+                                    callback();
+                                }, function(tx, error) {
+                                    console.error('Error creating new table:', error.message);
+                                    callback();
+                                });
+                            });
+                        });
+                    });
+                });
+            }
+
+            // Restore data with LNB type based on name patterns
+            function restoreDataWithLnbType(tx, existingData, callback) {
+                let completed = 0;
+                const total = existingData.length;
+                
+                if (total === 0) {
+                    callback();
+                    return;
+                }
+                
+                existingData.forEach(function(record) {
+                    // Determine LNB type based on name
+                    let lnbType = 'OTHER';
+                    const name = record.lnb_name.toLowerCase();
+                    
+                    if (name.includes('ku') || name.includes('universal') || name.includes('dbs')) {
+                        lnbType = 'Ku-Band';
+                    } else if (name.includes('c-band') || name.includes('c band')) {
+                        lnbType = 'C-Band';
+                    } else if (name.includes('ka') || name.includes('ka-band')) {
+                        lnbType = 'KA-BAND';
+                    }
+                    
+                    // Insert record with new schema
+                    tx.executeSql(
+                        'INSERT INTO lo_frequencies (lnb_type, lnb_name, lof1, lof2, created_at) VALUES (?, ?, ?, ?, ?)',
+                        [lnbType, record.lnb_name, record.lof1, record.lof2, record.created_at || new Date().toISOString()],
+                        function(tx, result) {
+                            completed++;
+                            console.log(`Restored record ${completed}/${total}: ${record.lnb_name} -> ${lnbType}`);
+                            
+                            if (completed === total) {
+                                console.log('All data restored successfully');
+                                callback();
+                            }
+                        },
+                        function(tx, error) {
+                            console.error('Error restoring record:', error.message);
+                            completed++;
+                            if (completed === total) {
+                                callback();
+                            }
+                        }
+                    );
+                });
+            }
+
+            // Update existing records with default LNB type
+            function updateExistingRecordsWithLnbType(tx, callback) {
+                // Update all existing records to have a default LNB type based on their name
+                tx.executeSql('UPDATE lo_frequencies SET lnb_type = "Ku-Band" WHERE lnb_name LIKE "%Ku%" OR lnb_name LIKE "%Universal%" OR lnb_name LIKE "%DBS%"', [], function(tx, result) {
+                    console.log('Updated Ku-Band records');
+                });
+                
+                tx.executeSql('UPDATE lo_frequencies SET lnb_type = "C-Band" WHERE lnb_name LIKE "%C-Band%"', [], function(tx, result) {
+                    console.log('Updated C-Band records');
+                });
+                
+                tx.executeSql('UPDATE lo_frequencies SET lnb_type = "KA-BAND" WHERE lnb_name LIKE "%Ka%"', [], function(tx, result) {
+                    console.log('Updated Ka-Band records');
+                });
+                
+                tx.executeSql('UPDATE lo_frequencies SET lnb_type = "OTHER" WHERE lnb_type IS NULL OR lnb_type = ""', [], function(tx, result) {
+                    console.log('Updated remaining records to OTHER');
+                    // After updating existing records, call callback
+                    callback();
+                });
+            }
+
+            // Load frequencies from database
+            function loadFrequencies() {
+                ensureMigrationComplete(function() {
+                    db.transaction(function(tx) {
+                        tx.executeSql('SELECT * FROM lo_frequencies ORDER BY id', [], function(tx, result) {
+                            displayFrequencies(result);
+                        }, function(tx, error) {
+                            console.error('Error loading frequencies: ' + error.message);
+                        });
+                    });
+                });
+            }
+
+            // Display frequencies in the list
+            function displayFrequencies(result) {
+                const listContent = $('#listContent');
+                listContent.empty();
+
+                if (result.rows.length === 0) {
+                    listContent.html('<div class="no-data">No L.O frequencies found</div>');
+                    return;
+                }
+
+                for (let i = 0; i < result.rows.length; i++) {
+                    const row = result.rows.item(i);
+                    const frequencyItem = $(`
+                        <div class="frequency-item" data-id="${row.id}">
+                            <div class="item-lnb">${row.lnb_type}</div>
+                            <div class="item-name">${row.lnb_name}</div>
+                            <div class="item-lof1">${row.lof1}</div>
+                            <div class="item-lof2">${row.lof2}</div>
+                            <div class="item-actions">
+                                <button class="btn btn-small btn-edit" data-id="${row.id}">Edit</button>
+                                <button class="btn btn-small btn-delete" data-id="${row.id}">Delete</button>
+                            </div>
+                        </div>
+                    `);
+                    listContent.append(frequencyItem);
+                }
+
+                // Bind edit and delete events
+                $('.btn-edit').on('click', function() {
+                    const id = $(this).data('id');
+                    editFrequency(id);
+                });
+
+                $('.btn-delete').on('click', function() {
+                    const id = $(this).data('id');
+                    deleteFrequency(id);
+                });
+            }
+
+            // LNB Type dropdown change handler
+            $('#lnbType').on('change', function() {
+                const selectedType = $(this).val();
+                if (selectedType) {
+                    // Auto-fill the LNB Name with the selected type
+                    $('#lnbName').val(selectedType);
+                } else {
+                    // Clear the LNB Name if no type is selected
+                    $('#lnbName').val('');
+                }
+            });
+
+            // Add new frequency
+            $('#addFrequency').on('click', function() {
+                console.log('Add button clicked');
+                
+                if (!db) {
+                    alert('Database not initialized. Please refresh the page.');
+                    return;
+                }
+
+                const lnbType = $('#lnbType').val().trim();
+                const lnbName = $('#lnbName').val().trim();
+                const lof1 = parseInt($('#lof1').val());
+                const lof2 = parseInt($('#lof2').val());
+
+                console.log('Form values:', { lnbType, lnbName, lof1, lof2 });
+
+                if (!lnbType || !lnbName || isNaN(lof1) || isNaN(lof2)) {
+                    alert('Please enter valid LNB type, LNB name, LOF1, and LOF2 values');
+                    return;
+                }
+
+                console.log('Attempting to insert:', { lnbType, lnbName, lof1, lof2 });
+
+                // Ensure migration is complete before inserting
+                ensureMigrationComplete(function() {
+                    db.transaction(function(tx) {
+                        tx.executeSql(
+                            'INSERT INTO lo_frequencies (lnb_type, lnb_name, lof1, lof2) VALUES (?, ?, ?, ?)',
+                            [lnbType, lnbName, lof1, lof2],
+                            function(tx, result) {
+                                console.log('Frequency added successfully, ID:', result.insertId);
+                                $('#lnbType').val('');
+                                $('#lnbName').val('');
+                                $('#lof1').val('');
+                                $('#lof2').val('');
+                                loadFrequencies();
+                            },
+                            function(tx, error) {
+                                console.error('Error adding frequency:', error);
+                                alert('Error adding frequency: ' + error.message);
+                            }
+                        );
+                    }, function(error) {
+                        console.error('Transaction error:', error);
+                        alert('Transaction error: ' + error.message);
+                    });
+                });
+            });
+
+            // Edit frequency - show modal with current values
+            function editFrequency(id) {
+                // Get current values from the table
+                const frequencyItem = $(`.frequency-item[data-id="${id}"]`);
+                const currentLnb = frequencyItem.find('.item-lnb').text();
+                const currentName = frequencyItem.find('.item-name').text();
+                const currentLof1 = frequencyItem.find('.item-lof1').text();
+                const currentLof2 = frequencyItem.find('.item-lof2').text();
+
+                // Populate modal with current values
+                $('#editLnbType').val(currentLnb);
+                $('#editLnbName').val(currentName);
+                $('#editLof1').val(currentLof1);
+                $('#editLof2').val(currentLof2);
+
+                // Store the ID for saving
+                $('#editModal').data('editId', id);
+
+                // Show modal
+                $('#editModal').show();
+            }
+
+            // Save edited frequency
+            function saveEditedFrequency() {
+                const id = $('#editModal').data('editId');
+                const newLnbType = $('#editLnbType').val().trim();
+                const newLnbName = $('#editLnbName').val().trim();
+                const newLof1 = parseInt($('#editLof1').val());
+                const newLof2 = parseInt($('#editLof2').val());
+
+                if (!newLnbType || !newLnbName || isNaN(newLof1) || isNaN(newLof2)) {
+                    alert('Please enter valid LNB type, LNB name, LOF1, and LOF2 values');
+                    return;
+                }
+
+                ensureMigrationComplete(function() {
+                    db.transaction(function(tx) {
+                        tx.executeSql(
+                            'UPDATE lo_frequencies SET lnb_type = ?, lnb_name = ?, lof1 = ?, lof2 = ? WHERE id = ?',
+                            [newLnbType, newLnbName, newLof1, newLof2, id],
+                            function(tx, result) {
+                                console.log('Frequency updated successfully');
+                                $('#editModal').hide();
+                                loadFrequencies();
+                            },
+                            function(tx, error) {
+                                console.error('Error updating frequency: ' + error.message);
+                                alert('Error updating frequency: ' + error.message);
+                            }
+                        );
+                    });
+                });
+            }
+
+            // Delete frequency
+            function deleteFrequency(id) {
+                if (confirm('Are you sure you want to delete this frequency?')) {
+                    ensureMigrationComplete(function() {
+                        db.transaction(function(tx) {
+                            tx.executeSql(
+                                'DELETE FROM lo_frequencies WHERE id = ?',
+                                [id],
+                                function(tx, result) {
+                                    console.log('Frequency deleted successfully');
+                                    loadFrequencies();
+                                },
+                                function(tx, error) {
+                                    console.error('Error deleting frequency: ' + error.message);
+                                    alert('Error deleting frequency: ' + error.message);
+                                }
+                            );
+                        });
+                    });
+                }
+            }
+
+            // Modal event handlers
+            $('#saveEdit').on('click', function() {
+                saveEditedFrequency();
+            });
+
+            $('#cancelEdit').on('click', function() {
+                $('#editModal').hide();
+            });
+
+            $('.close').on('click', function() {
+                $('#editModal').hide();
+            });
+
+            // Close modal when clicking outside of it
+            $(window).on('click', function(event) {
+                if (event.target.id === 'editModal') {
+                    $('#editModal').hide();
+                }
+            });
+
+            // Initialize menu and database
+            menuCreatefromTree();
+            
+            // Wait for device to be ready before initializing database
+            document.addEventListener('deviceready', function() {
+                console.log('Device ready, initializing database...');
+                initDatabase();
+            }, false);
+            
+            // Fallback for browser testing
+            if (typeof cordova === 'undefined') {
+                console.log('Cordova not available, initializing database directly...');
+                initDatabase();
+            }
+        });
+    </script>
+
+    <style>
+        .add-frequency-form {
+            margin-top: 15px;
+            max-width: 100%;
+            overflow: hidden;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+            margin-bottom: 15px;
+        }
+
+        .form-row.no-wrap {
+            flex-wrap: nowrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .form-group.full-width {
+            flex: 1 1 100%;
+        }
+
+        .form-group.half-width {
+            flex: 0 1 45%;
+            min-width: 150px;
+        }
+
+        /* Ensure LNB Type and LNB Name are side by side */
+        .form-row.no-wrap .form-group.half-width {
+            flex: 0 1 45%;
+            min-width: 120px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .form-input select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+            margin-top: 5px;
+        }
+
+        .form-input select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .frequency-list {
+            margin-top: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .list-header {
+            display: flex !important;
+            background-color: #f8f9fa;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+            flex-direction: row !important;
+        }
+
+        .header-lnb {
+            flex: 0 0 100px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .header-name {
+            flex: 2;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        .header-lof1 {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .header-lof2 {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .header-actions {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .frequency-item {
+            display: flex !important;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            flex-direction: row !important;
+        }
+
+        .frequency-item:last-child {
+            border-bottom: none;
+        }
+
+        .frequency-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .item-lnb {
+            flex: 0 0 100px;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .item-name {
+            flex: 2;
+            padding: 12px;
+            font-weight: 500;
+        }
+
+        .item-lof1 {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .item-lof2 {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .item-actions {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            margin: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+
+        .btn-edit {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        .no-data {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 0;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #ccc;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 15px 20px;
+            background-color: #f8f9fa;
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .modal-footer .btn {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .form-row.no-wrap {
+                flex-direction: row;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+            
+            .form-group.half-width {
+                min-width: 40%;
+                max-width: 50%;
+            }
+            
+            /* Ensure LNB Type and LNB Name stay side by side on mobile */
+            .form-row.no-wrap {
+                flex-direction: row;
+            }
+            
+            /* Keep table rows horizontal even on mobile */
+            .list-header,
+            .frequency-item {
+                display: flex !important;
+                flex-direction: row !important;
+            }
+            
+            .header-lnb,
+            .header-name,
+            .header-lof1,
+            .header-lof2,
+            .header-actions {
+                font-size: 12px;
+                padding: 8px 4px;
+            }
+            
+            .item-lnb,
+            .item-name,
+            .item-lof1,
+            .item-lof2,
+            .item-actions {
+                font-size: 12px;
+                padding: 8px 4px;
+            }
+        }
+    </style>
+</body>
+
+</html>

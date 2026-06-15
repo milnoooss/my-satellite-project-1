@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>RAMF</title>
+    <meta name="description" content="RAMF Technologies">
+    <meta name="theme-color" content="#0172BE">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src * data: blob: content: file:; style-src 'self' 'unsafe-inline' file:; script-src 'self' 'unsafe-inline' file:; img-src * data: content: blob: file:;">
+    <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+    <meta name="color-scheme" content="normal">
+    <base href="." />
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" type="text/css" href="js/openStreetMap/ol.css">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <script src="js/jquery-2.1.3.min.js"></script>
+    <script src="cordova.js"></script>
+    <script src="js/diagnostic_standard_config.js"></script>
+    <script src="js/dish_config.js"></script>
+    <script src="js/locales.js"></script>
+    <script src="js/translate.js"></script>
+    <script src="js/menuTree.js"></script>
+    <script src="js/openStreetMap/ol.js"></script>
+    <script src="js/openStreetMap/OpenLayers.js"></script>
+</head>
+
+<body class="">
+    <div id="finder" class="s open-infos">
+        <div id="row_header" class="clearfix">
+            <div id="row_header2"><img class="sound_icon" src="images/sound_off.png">
+                <div id="title_header" class="have-tr sound" data-mlr-text="antenna_pointing_1"></div>
+            </div>
+            <div id="burger_header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+            </div>
+            <div class="burger-toggle collapse"> </div>
+        </div>
+        <div id="row_content" class="hide-not-open-infos">
+            <div class="wrapper-group clearfix">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="my_select-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_10"></div>
+                        <select name="my_select" id="my_select" class="form-select"> </select>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group hide-not-open-infos clearfix" style="display:none;">
+                <div class="row clearfix">
+                    <div class="wrapper-text clearfix">
+                        <div class="antenna-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_2"></div>
+                        <select name="antenna" id="antenna" class="form-select"> </select>
+                    </div>
+                </div>
+            </div>
+            <div class="wrapper-group hide-not-open-infos clearfix" style="display:none;">
+                <div class="row clearfix">
+                    <div class="antenna_name-wrapper settings-2-3 wrapper-text clearfix">
+                        <div class="antenna_name-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_3"></div>
+                        <select name="antenna_name" id="antenna_name" class="form-select disable-default"></select>
+                    </div>
+                    <div class="antenna_smeshenie-wrapper settings-1-3 wrapper-text clearfix">
+                        <div class="antenna_smeshenie-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_4"></div>
+                        <input type="text" name="antenna_smeshenie" id="antenna_smeshenie" class="form-input disable-default" disabled="true" value=""> </div>
+                </div>
+            </div>
+            <div class="wrapper-group clearfix">
+                <div class="group-name hide-not-open-infos" data-mlr-text="antenna_pointing_5"></div>
+                <div class="row clearfix hide-not-open-infos">
+                    <div class="latitude-wrapper wrapper-text clearfix">
+                        <div class="latitude-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_6"></div>
+                        <input name="latitude" id="latitude" class="form-input disabled-default" disabled="disabled">
+                        <select name="latitude_symbol" id="latitude_symbol" class="form-select disabled-default" disabled="disabled">
+                            <option value="N">N</option>
+                            <option value="S">S</option>
+                        </select>
+                    </div>
+                    <div class="longitude-wrapper wrapper-text clearfix">
+                        <div class="longitude-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_7"></div>
+                        <input name="longitude" id="longitude" class="form-input disabled-default" disabled="disabled">
+                        <select name="longitude_symbol" id="longitude_symbol" class="form-select disabled-default" disabled="disabled">
+                            <option value="W">W</option>
+                            <option value="E">E</option>
+                        </select>
+                    </div>
+                    <button class="ip_ok" data-mlr-text="antenna_pointing_8"></button>
+                    <button class="ip_cancel" data-mlr-text="antenna_pointing_9"></button>
+                </div>
+                <div class="row clearfix hide-not-open-infos">
+                    <div id='gps'>
+                        <div class="wrapper-text clearfix">
+                            <div class="azimut-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_11"></div>
+                            <input name="azimut" id="azimut" class="form-input disable-default" disabled> </div>
+                        <div class="wrapper-text clearfix">
+                            <div class="ugol_mesta-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_12"></div>
+                            <input name="ugol_mesta" id="ugol_mesta" class="form-input disable-default" disabled> </div>
+                        <div class="wrapper-text clearfix">
+                            <div class="povorot_conventora-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_13"></div>
+                            <input name="povorot_conventora" id="povorot_conventora" class="form-input disable-default" disabled> </div>
+                    </div>
+                    <div class="wrapper-text clearfix">
+                        <div class="coord-type-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_23"></div>
+                        <select name="coord-type" id="coord-type" class="form-select">
+                            <option value="auto" data-mlr-text="antenna_pointing_25"></option>
+                            <option value="manual" data-mlr-text="antenna_pointing_24"></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="clearfix hide-not-open-infos">
+            <div class="map-wrapper" id="map-wrapper">
+                <div id="map_frame" title="map" src="about:blank"></div>
+                <div class="line-dot hide-on-load"></div>
+                <div class="dot-dot hide-on-load"></div>
+                <div class="north-text hide-on-load" data-mlr-text="antenna_pointing_29"></div>
+                <div class="south-text hide-on-load" data-mlr-text="antenna_pointing_30"></div>
+                <div class="text-map-error-1 hide-on-load" data-mlr-text="antenna_pointing_26"></div>
+                <div class="text-map-error-2 hide-on-load" data-mlr-text="antenna_pointing_27"></div>
+                <div class="text-map-error-3 hide-on-load" data-mlr-text="antenna_pointing_28"></div>
+            </div>
+            <div class="skew-wrapper" id="skew-wrapper">
+                <div class="text-bg1" data-mlr-text="antenna_pointing_13"></div>
+                <div class="bg1"><img src="images/bg1.svg" class="img-1"></div>
+                <div class="bg2"><img src="images/bg1-scale.svg" class="img-2"></div>
+            </div>
+        </div>
+        <div class="clearfix">
+            <div class="bg2t-wrapper clearfix" id="bg2t-wrapper">
+                <div class="text-bg2t-1" data-mlr-text="antenna_pointing_14"></div>
+                <div class="text-bg2t-1-2">OK</div>
+                <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="972px" height="677.334px" viewBox="0 0 972 677.334" enable-background="new 0 0 972 677.334" xml:space="preserve">
+                    <g>
+                        <line fill="#FFFFFF" x1="972" y1="-12" x2="-17.999" y2="-12" />
+                        <line fill="none" stroke="#6B6966" stroke-width="2" stroke-miterlimit="10" x1="972" y1="-12" x2="-17.999" y2="-12" /> </g>
+                    <g>
+                        <rect id="elevation-bar" x="36" y="78" fill="#D24A43" width="144" height="0" />
+                        <rect id="elevation-wrapper-2" x="36" y="78" fill="none" stroke="#000000" stroke-width="2" stroke-miterlimit="10" width="144" height="513" />
+                        <line id="elevation-line" fill="none" stroke="#000000" stroke-width="10" stroke-miterlimit="10" x1="0" y1="333.5" x2="216" y2="333.5" />
+                        <polygon class="bottom-image" fill="#D24A43" points="108,591 180,663 36,663     " />
+                        <rect id="skew-bar" x="387" y="258" fill="#D24A43" width="0" height="144" />
+                        <rect id="skew-wrapper-2" x="387" y="258" fill="none" stroke="#000000" stroke-width="2" stroke-miterlimit="10" width="513" height="144" />
+                        <line id="skew-line" fill="none" stroke="#000000" stroke-width="10" stroke-miterlimit="10" x1="644.5" y1="222" x2="644.5" y2="438" />
+                        <polygon class="left-image" fill="#D24A43" points="387,330 315,402 315,258     " /> </g>
+                    <g>
+                        <line fill="none" stroke="#6B6966" stroke-width="2" stroke-miterlimit="10" x1="182.054" y1="108" x2="893.054" y2="108" />
+                        <line fill="none" stroke="#6B6966" stroke-width="2" stroke-miterlimit="10" x1="866.054" y1="405" x2="866.054" y2="558" />
+                        <line fill="none" stroke="#6B6966" stroke-width="2" stroke-miterlimit="10" x1="281.054" y1="558" x2="866.054" y2="558" /> </g>
+                    <polygon class="right-image" fill="#D24A43" points="900,330 972,402 972,258 " />
+                    <polygon class="top-image" fill="#D24A43" points="108,78 180,6 36,6 " /> </svg>
+                <div class="text-bg2t-2" data-mlr-text="antenna_pointing_13"></div>
+                <div class="text-bg2t-2-2">OK</div>
+            </div>
+        </div>
+        <div class="row_content pointer">
+            <div class="wrapper-group clearfix">
+                <div class="wrapper-text clearfix">
+                    <div class="frequency-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_15"></div>
+                    <select id="my_tpselect" name="my_tpselect" class="form-select">
+                        <option value="" style="display: none;"></option>
+                    </select>
+                </div>
+                <div class="wrapper-text clearfix">
+                    <div class="indikator-wrapper-text wrapper-text" data-mlr-text="antenna_pointing_16"></div>
+                    <select id="indikator" name="indikator" class="form-select">
+                        <option value="0" data-mlr-text="antenna_pointing_17"></option>
+                        <option value="1" data-mlr-text="antenna_pointing_18"></option>
+                        <option value="2" data-mlr-text="antenna_pointing_19"></option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="row_msg">
+        <div class="search-ip-empty-wrapper logmsg_red">
+            <div class="search-ip-empty-wrapper-text" data-mlr-text="start_page_15"> </div>
+        </div>
+        <div class="search-error-wrapper logmsg_red">
+            <div class="search-error-wrapper-text" data-mlr-text="start_page_16"> </div>
+        </div>
+        <div class="search-in-search-wrapper logmsg_red">
+            <div class="search-in-search-wrapper-text" data-mlr-text="start_page_17"></div>
+        </div>
+        <div class="search-done-wrapper logmsg_green">
+            <div class="search-done-wrapper-text" data-mlr-text="start_page_18"></div>
+        </div>
+        <div id="status"> </div>
+        <div id="status_2" class="logmsg_red"> </div>
+    </div>
+    <div id="connect_status">
+        <div id="debug1" class="debug1"> </div>
+        <div class="debug1">
+            <p id="ver"></p>
+            <p id="box_name"></p>
+        </div>
+        <table id="results" class="hide-on-load">
+            <tr class="wrapper-text">
+                <td></td>
+                <td>STB: ID/Name</td>
+                <td>IP/Status</td>
+            </tr>
+        </table>
+    </div>
+    <div id='del' class="hide-on-load">
+        <div id="debug-wrapper" class="clearfix pointer">
+            <div id="debug" class="clearfix">
+                <div id="FPS_wrapper" class="list-div red hide-on-load signal-show kachestco-show s-pl-s-show"> <span class="label">FPS, f/s:</span> <span id="fps">0</span> </div>
+                <div id="snr_only" class="list-div red hide-on-load"> <span id="lock-stage"></span> <span id="Lock"></span> </div>
+                <div id="spectrum_only_3" class="list-div red hide-on-load signal-show kachestco-show s-pl-s-show"> <span class="label">LNB, mA:</span> <span id="LNB_ma">0</span> </div>
+                <div id="spectrum_only_4" class="list-div red hide-on-load signal-show kachestco-show s-pl-s-show"> <span class="label">LNB, V:</span> <span id="LNB_v">0.0</span> </div>
+                <div id="spectrum_only_5" class="list-div red hide-on-load signal-show kachestco-show s-pl-s-show"> <span class="label">3D Protocol v.</span> <span id="3D_protocol">-.-</span> </div>
+                <div id="spectrum_only_6" class="list-div red hide-on-load kachestco-show"> <span class="label">Carrier offset, MHz:</span> <span id="carrier_offset">-.-</span> </div>
+                <div id="spectrum_only_7" class="list-div red hide-on-load signal-show kachestco-show s-pl-s-show"> <span class="label">RSSI, dBuV:</span> <span id="RSII_dBuV">0</span> </div>
+                <div id="spectrum_only_2" class="list-div red hide-on-load kachestco-show"> <span class="label">LM, dB:</span> <span id="lm_db">0.0</span> </div>
+                <div id="spectrum_only">
+                    <div id="cnr_value">
+                        <div class="list-div red"><span class="label">C/N, dB: </span><span class="value hide-me">0.0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="snr_only_snr" class="clearfix"> <span class="label">C/N, dB: </span><span class="value">0.0</span> </div>
+        <div id="snr_only_scala" class="">
+            <div class="snr"></div>
+            <div class="snr_minus_lm"></div>
+            <div class="hide-on-load signal-show s-pl-s-show signal-line"></div>
+        </div>
+        <div id="rowquality" class="hide-on-load kachestco-show">
+            <div id="quality"></div>
+        </div>
+        <div>
+            <button class="analiz-1 button" data-mlr-text="antenna_pointing_21"></button>
+            <div class="in_search hide-on-load" data-mlr-text="antenna_pointing_22"></div>
+        </div>
+        <canvas id="spectrum" class="hide-on-load s-pl-s-show"></canvas>
+        <canvas id="lpg_db_line"></canvas>
+        <div class="clearfix">
+            <div id="nit_orbit_position"></div>
+            <div id="nit_orbit_position_1"></div>
+            <div id="nit_orbit_position_2"></div>
+            <div id="nit_orbit_position_3"></div>
+        </div>
+    </div>
+    <script src="js/reciever_checking.js"></script>
+    <script src="js/html_js/antenna_pointing.js"></script>
+</body>
+
+</html>
